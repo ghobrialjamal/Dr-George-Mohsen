@@ -1,6 +1,6 @@
 /**
  * Dr. George Mohsen Clinic Configuration
- * Update these values to customize contact links, clinic photo, moderation PIN,
+ * Update these values to customize contact links, clinic portrait, moderation PIN,
  * and optional Firebase Realtime Database synchronization.
  */
 const CLINIC_CONFIG = {
@@ -17,184 +17,375 @@ const CLINIC_CONFIG = {
 
 const STORAGE_KEYS = {
   lang: "dr_george_mohsen_lang",
+  theme: "dr_george_mohsen_theme",
   deviceId: "dr_george_mohsen_device_id",
   reviews: "dr_george_mohsen_reviews_v1"
 };
 
 const DEFAULT_AVATAR = "./assets/doctor-avatar.svg";
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+const ANATOMY_PROTOCOLS = {
+  spine: {
+    code: "PT-SPN-01",
+    ar: {
+      title: "الانزلاق الغضروفي وآلام أسفل الظهر",
+      desc: "تخفيف الضغط على الفقرات باستخدام العلاج اليدوي والموجات فوق الصوتية مع تمارين ثبات الجذع.",
+      modalities: "علاج يدوي · TENS / US",
+      duration: "45–60 دقيقة"
+    },
+    en: {
+      title: "Lumbar Disc & Lower Back Pain",
+      desc: "Segmental spinal decompression through manual mobilization, ultrasound therapy, and core stability training.",
+      modalities: "Manual Therapy · TENS / US",
+      duration: "45–60 min"
+    }
+  },
+  shoulder: {
+    code: "PT-SHD-02",
+    ar: {
+      title: "تيبّس الكتف وآلام فقرات الرقبة",
+      desc: "استعادة المدى الحركي لمفصل الكتف وتحرير الشد العضلي بالرقبة والأكتاف بأمان تام.",
+      modalities: "تحريك مفصلي · مقاومة مرنة",
+      duration: "45 دقيقة"
+    },
+    en: {
+      title: "Rotator Cuff & Cervical Stiffness",
+      desc: "Restoring overhead joint range of motion while releasing myofascial tension across the neck and scapulae.",
+      modalities: "Joint Mobilization · Resistance",
+      duration: "45 min"
+    }
+  },
+  knee: {
+    code: "PT-KNE-03",
+    ar: {
+      title: "تأهيل الركبة والرباط الصليبي",
+      desc: "برامج تقوية العضلات الرباعية والتوازن الحركي للعودة الآمنة للمشي والنشاط الرياضي.",
+      modalities: "تأهيل حركي · تبريد طبي",
+      duration: "50–60 دقيقة"
+    },
+    en: {
+      title: "Knee & ACL Sports Rehabilitation",
+      desc: "Progressive quadriceps strengthening, proprioceptive balance work, and safe return-to-sport loading.",
+      modalities: "Kinetic Rehab · Cryotherapy",
+      duration: "50–60 min"
+    }
+  },
+  nerve: {
+    code: "PT-NRV-04",
+    ar: {
+      title: "عرق النسا والانضغاط العصبي",
+      desc: "تخفيف التهاب الأعصاب الطرفية عبر تحريك المسار العصبي والعلاج الكهربائي المسكن.",
+      modalities: "تحريك عصبي · تسكين TENS",
+      duration: "45–50 دقيقة"
+    },
+    en: {
+      title: "Sciatica & Neural Entrapment",
+      desc: "Gentle neural gliding paired with analgesic electrotherapy to calm radiating nerve irritation.",
+      modalities: "Neural Gliding · TENS",
+      duration: "45–50 min"
+    }
+  }
+};
 
 const TRANSLATIONS = {
   ar: {
-    pageTitle: "عيادة د. جورج محسن - علاج طبيعي",
+    pageTitle: "عيادة د. جورج محسن - العلاج الطبيعي والتأهيل الحركي",
     langToggleLabel: "English",
     langToggleAria: "التبديل إلى اللغة الإنجليزية",
+    themeToggleAria: "تبديل المظهر الفاتح والداكن",
     navAria: "التنقل الرئيسي",
     menuAria: "فتح القائمة",
+    closeAria: "إغلاق",
     brandName: "د. جورج محسن",
-    brandSpecialty: "علاج طبيعي",
+    brandSpecialty: "علاج طبيعي وتأهيل",
     avatarAlt: "د. جورج محسن",
     navHome: "الرئيسية",
-    navAbout: "عن الطبيب",
-    navServices: "الخدمات والأجهزة",
-    navReviews: "آراء المرضى",
-    navContact: "تواصل معنا",
-    navWhatsappMobile: "تواصل على الوتساب",
-    ctaWhatsapp: "تواصل عبر الوتساب",
-    ctaInstapay: "ادفع عبر InstaPay",
-    ctaCall: "اتصل الآن",
-    whatsappGreeting: "اريد التواصل، مع دكتور جورج محسن",
-    heroBadge: "رعاية متخصصة وتأهيل حركي",
-    heroTitle: "د. جورج محسن للعلاج الطبيعي والتأهيل",
+    navAbout: "المنهج العلاجي",
+    navServices: "الأجهزة والتقنيات",
+    navPathway: "مسار التأهيل",
+    navReviews: "نتائج المرضى",
+    ctaHeaderBook: "احجز جلسة",
+    ctaWhatsapp: "احجز تقييمك عبر واتساب",
+    ctaInstapay: "الدفع عبر InstaPay",
+    ctaCall: "اتصال بالعيادة",
+    whatsappGreeting: "اريد التواصل، مع دكتور جورج محسن لحجز جلسة علاج طبيعي",
+    heroBadge: "عيادة العلاج الطبيعي والتأهيل الحركي وإصابات الملاعب",
+    heroTitleMain: "استعادة الحركة الدقيقة.",
+    heroTitleSub: "تأهيل علمي يخفف الألم من الجذر.",
     heroSubtitle:
-      "نساعدك على استعادة حركتك وتخفيف الألم بأحدث وسائل العلاج الطبيعي والبرنامج التأهيلي المناسب لحالتك بكل أمان واهتمام.",
-    aboutTag: "عن الطبيب",
-    aboutTitle: "د. جورج محسن - أخصائي العلاج الطبيعي",
-    aboutDesc:
-      "متابعة دقيقة لكل حالة ووضع خطة علاجية متكاملة تجمع بين الأجهزة الطبية الحديثة والتمارين التأهيلية.",
+      "بإشراف د. جورج محسن، نجمع بين التقييم الحركي السريري والعلاج اليدوي والأجهزة الطبية الحديثة في برنامج تأهيلي مخصص لحالات العمود الفقري والمفاصل وما بعد العمليات.",
+    heroCheck1: "فحص حركي فردي لكل حالة",
+    heroCheck2: "جلسات 45–60 دقيقة",
+    heroCheck3: "متابعة قياس التحسن أسبوعياً",
+    dossierAria: "ملف التخصص وبروتوكولات التأهيل",
+    dossierRole: "أخصائي العلاج الطبيعي والتأهيل الحركي",
+    dossierAvailable: "متاح للحجز",
+    anatomyEyebrow: "منطقة التركيز · البروتوكول",
+    anatomyTabsAria: "اختر منطقة التأهيل",
+    regionSpine: "العمود الفقري",
+    regionShoulder: "الكتف والرقبة",
+    regionKnee: "الركبة والملاعب",
+    regionNerve: "الأعصاب وعرق النسا",
+    specModalitiesLabel: "التقنيات الأساسية",
+    specDurationLabel: "مدة الجلسة",
+    dossierCallLink: "اتصال مباشر",
+    statStripAria: "مؤشرات العيادة",
+    stat1Label: "SESSION FORMAT",
+    stat1Value: "45–60 دقيقة",
+    stat1Note: "تقييم وعلاج فردي لكل مريض",
+    stat2Label: "MODALITIES",
+    stat2Value: "04 أنظمة",
+    stat2Note: "كهربائي · حركي · يدوي · حراري",
+    stat3Label: "CARE PROTOCOL",
+    stat3Value: "03 مراحل",
+    stat3Note: "تشخيص · تسكين · تأهيل ومنع انتكاس",
+    stat4Label: "PATIENT RATING",
+    statReviewCount: (n) => `بناءً على ${n} تقييمات موثقة`,
+    aboutTag: "01 / المنهج العلاجي",
+    aboutTitle: "د. جورج محسن — علاج طبيعي مبني على التقييم الدقيق",
     aboutCardSub: "علاج طبيعي وتأهيل حركي وإصابات",
     aboutBio1:
-      "نركز في العيادة على تشخيص المشكلة الحركية بدقة وتخفيف آلام العمود الفقري والمفاصل والعضلات، مع برامج تأهيل ما بعد العمليات والإصابات الرياضية بأسلوب علمي ومريح للمريض.",
+      "نركز في العيادة على تشخيص الخلل الحركي بدقة وتخفيف آلام العمود الفقري والمفاصل والعضلات، مع برامج تأهيل ما بعد العمليات والإصابات الرياضية بأسلوب علمي ومريح للمريض.",
     aboutBio2:
-      "كل جلسة بتتم وفق تقييم واضح لحالة المريض ومتابعة مستمرة لتحسن الحركة والمرونة وتقليل الألم تدريجياً.",
+      "كل جلسة تتم وفق قياس واضح للمدى الحركي ومستوى الألم لضمان تقدم ملموس أسبوعاً بعد أسبوع.",
     highlight1: "خطة علاج مخصصة لكل حالة",
+    highlight1Desc: "تحديد سبب الألم وميكانيكا الحركة قبل بدء الجلسات بدلاً من البروتوكولات المكررة.",
     highlight2: "أجهزة علاج طبيعي حديثة",
-    highlight3: "تأهيل حركي وإصابات",
+    highlight2Desc: "دمج تقنيات الموجات فوق الصوتية والتنبيه الكهربائي مع العلاج اليدوي لتسريع التئام الأنسجة.",
+    highlight3: "تأهيل حركي وإصابات الملاعب",
+    highlight3Desc: "استعادة القوة العضلية والتوازن الحركي بأمان بعد الكسور والرباط الصليبي والعمليات.",
     highlight4: "متابعة مستمرة للنتائج",
-    servicesTag: "الأجهزة والمعدات الطبية",
-    servicesTitle: "الخدمات والأجهزة المستخدمة في العيادة",
+    highlight4Desc: "إعادة تقييم المدى الحركي وتعديل الأحمال العلاجية وبرنامج التمارين المنزلية أولاً بأول.",
+    servicesTag: "02 / الأجهزة والتقنيات",
+    servicesTitle: "الوسائل العلاجية المستخدمة في العيادة",
     servicesDesc:
-      "مجموعة متكاملة من الأجهزة والمعدات العلاجية والتأهيلية لدعم سرعة التعافي وتخفيف الألم.",
-    service1Title: "أجهزة العلاج الكهربائي والموجات فوق الصوتية",
+      "منظومة متكاملة من الأجهزة الطبية والتقنيات اليدوية والحركية لتخفيف الألم واستعادة الكفاءة الوظيفية.",
+    service1Title: "العلاج الكهربائي والموجات فوق الصوتية",
     service1Desc:
-      "أجهزة تنبيه عضلي وتسكين ألم وموجات فوق صوتية (Ultrasound / TENS) لتقليل الالتهابات وتحسين الدورة الدموية في الأنسجة.",
+      "أجهزة تنبيه عضلي وتسكين ألم وموجات فوق صوتية (Ultrasound / TENS) لتقليل الالتهابات وتحسين التروية الدموية في الأنسجة العميقة.",
+    service1Spec: "ULTRASOUND · TENS · EMS",
     service2Title: "معدات التمارين والتأهيل الحركي",
     service2Desc:
-      "أدوات تقوية العضلات، كرات التوازن، والأشرطة المرنة لاستعادة المدى الحركي للمفاصل وتأهيل ما بعد الكسور والعمليات.",
+      "أدوات تقوية العضلات، كرات التوازن، والأشرطة المرنة لاستعادة المدى الحركي للمفاصل وتأهيل ما بعد الكسور والعمليات الجراحية.",
+    service2Spec: "ROM · BALANCE · RESISTANCE",
     service3Title: "تقنيات العلاج اليدوي (Manual Therapy)",
     service3Desc:
-      "أساليب يدوية متخصصة لتحسين حركة المفاصل وفك التيبّس العضلي وتخفيف الضغط على الفقرات والعضلات المشدودة.",
-    service4Title: "وسائل العلاج الحراري والبارد",
+      "أساليب يدوية متخصصة لتحريك المفاصل وفك التيبّس العضلي وتخفيف الضغط على الفقرات والعضلات المشدودة بأمان تام.",
+    service3Spec: "MOBILIZATION · MYOFASCIAL RELEASE",
+    service4Title: "وسائل العلاج الحراري والتبريد الطبي",
     service4Desc:
-      "كمادات حرارية وباردة وأجهزة تسخين عميق للمساعدة في استرخاء العضلات وتقليل التورم والآلام الحادة والمزمنة.",
-    reviewsTag: "آراء المرضى",
-    reviewsTitle: "ماذا يقول المرضى عن تجربتهم؟",
+      "كمادات حرارية وباردة وأجهزة تسخين عميق للمساعدة في استرخاء الألياف العضلية وتقليل التورم والآلام الحادة والمزمنة.",
+    service4Spec: "CRYOTHERAPY · DEEP HEAT",
+    pathwayTag: "03 / مسار التأهيل",
+    pathwayTitle: "كيف تبدأ رحلة التعافي في العيادة؟",
+    pathwayDesc:
+      "خطة منظمة من ثلاث مراحل واضحة تنقلك من السيطرة على الألم إلى استعادة القوة والثقة في الحركة.",
+    phase1Tag: "اليوم الأول",
+    phase1Title: "التقييم الحركي وتشخيص السبب",
+    phase1Desc: "فحص المفاصل والفقرات والعضلات واختبار المدى الحركي وتحديد الخطة الزمنية وعدد الجلسات المتوقعة.",
+    phase2Tag: "التدخل العلاجي",
+    phase2Title: "تسكين الألم وفك التيبّس",
+    phase2Desc: "تطبيق جلسات العلاج اليدوي والأجهزة الطبية لتقليل الالتهاب واستعادة حركة المفصل بدون إجهاد.",
+    phase3Tag: "الاستقرار الوقائي",
+    phase3Title: "التقوية ومنع عودة الإصابة",
+    phase3Desc: "تمارين تأهيل متدرجة وبرامج منزلية واضحة لتثبيت النتائج والعودة للنشاط اليومي والرياضي بأمان.",
+    reviewsTag: "04 / نتائج وتقييمات المرضى",
+    reviewsTitle: "تجارب المرضى بعد الجلسات",
     reviewsDesc:
-      "آراء وتعليقات المرضى حول المتابعة والاهتمام وتحسن الحالة خلال الجلسات.",
+      "انطباعات حقيقية حول المتابعة السريرية، دقة التقييم، وتحسن الحركة خلال البرنامج العلاجي.",
     supervisorLockedStatus: "يمكنك تعديل وحذف تعليقاتك الخاصة من هذا الجهاز",
     supervisorUnlockedStatus: "وضع المشرف مُفعّل: يمكنك تعديل أو حذف أي تعليق",
     supervisorBtnLocked: "للمشرف فقط",
     supervisorBtnUnlocked: "إغلاق وضع المشرف",
-    supervisorPrompt: "أدخل كود المشرف:",
-    supervisorWrongCode: "كود المشرف غير صحيح.",
+    supervisorDialogEyebrow: "MODERATION",
+    supervisorDialogTitle: "تفعيل وضع المشرف",
+    supervisorDialogDesc: "أدخل كود المشرف للتمكن من تعديل أو حذف جميع التقييمات.",
+    supervisorPrompt: "كود المشرف",
+    supervisorUnlockBtn: "تفعيل",
+    supervisorWrongCode: "كود المشرف غير صحيح. يرجى المحاولة مرة أخرى.",
+    deleteDialogEyebrow: "CONFIRMATION",
+    deleteDialogTitle: "حذف التقييم",
+    deleteConfirm: "هل أنت متأكد من حذف هذا التعليق؟ لا يمكن التراجع عن هذا الإجراء.",
     ownBadge: "تعليقك",
     menuBtnAria: "خيارات التعليق",
     editOption: "تعديل التعليق",
     deleteOption: "حذف التعليق",
     saveEditBtn: "حفظ التعديل",
     cancelEditBtn: "إلغاء",
-    deleteConfirm: "هل أنت متأكد من حذف هذا التعليق؟",
-    emptyReviews: "لا توجد تعليقات بعد. كن أول من يشارك تجربته!",
-    formTitle: "أضف تعليقك أو رأيك",
+    emptyReviews: "لا توجد تقييمات بعد. كن أول من يشارك تجربته!",
+    composerEyebrow: "PATIENT FEEDBACK",
+    formTitle: "أضف تقييمك أو رأيك",
+    nameLabel: "الاسم",
     namePlaceholder: "اكتب اسمك (مثال: جورج محسن)",
-    ratingPickerLabel: "اختر التقييم:",
+    ratingPickerLabel: "التقييم العام",
     starGroupAria: "تقييم النجوم",
     starLabels: ["نجمة واحدة", "نجمتان", "3 نجوم", "4 نجوم", "5 نجوم"],
     ratingSummary: (n) => `(${n} من 5 نجوم)`,
-    commentPlaceholder: "اكتب تعليقك أو تجربتك مع العيادة...",
-    submitBtn: "إرسال التعليق",
+    commentLabel: "التعليق",
+    commentPlaceholder: "اكتب تعليقك أو تجربتك مع الجلسات...",
+    submitBtn: "إرسال التقييم",
     submittingBtn: "جاري الإرسال...",
-    noteSavedLocal: "تم حفظ تعليقك بنجاح.",
-    noteSavedCloud: "تم حفظ تعليقك ومزامنته مع قاعدة البيانات.",
+    noteSavedLocal: "تم حفظ تقييمك بنجاح.",
+    noteSavedCloud: "تم حفظ تقييمك ومزامنته مع قاعدة البيانات.",
     noteCloudFallback: "تعذر الاتصال بقاعدة البيانات، تم الحفظ محلياً على هذا الجهاز.",
     noteUpdated: "تم تحديث التعليق بنجاح.",
     noteDeleted: "تم حذف التعليق بنجاح.",
-    noteValidationError: "يرجى إدخال الاسم والتعليق."
+    noteValidationError: "يرجى إدخال الاسم والتعليق.",
+    footerPitch: "عيادة متخصصة في العلاج الطبيعي والتأهيل الحركي وإصابات العمود الفقري والمفاصل.",
+    footerStatus: "الحجز متاح يومياً",
+    footerNavTitle: "الأقسام",
+    footerContactTitle: "التواصل والحجز",
+    footerCopy: "© عيادة د. جورج محسن للعلاج الطبيعي والتأهيل"
   },
   en: {
-    pageTitle: "Dr. George Mohsen Clinic - Physiotherapy",
+    pageTitle: "Dr. George Mohsen Clinic — Physiotherapy & Rehabilitation",
     langToggleLabel: "العربية",
     langToggleAria: "Switch to Arabic",
+    themeToggleAria: "Toggle light and dark theme",
     navAria: "Main navigation",
     menuAria: "Open menu",
+    closeAria: "Close",
     brandName: "Dr. George Mohsen",
-    brandSpecialty: "Physiotherapy",
+    brandSpecialty: "Physiotherapy & Rehab",
     avatarAlt: "Dr. George Mohsen",
-    navHome: "Home",
-    navAbout: "About",
-    navServices: "Services & Devices",
-    navReviews: "Patient Reviews",
-    navContact: "Contact Us",
-    navWhatsappMobile: "Chat on WhatsApp",
-    ctaWhatsapp: "Book via WhatsApp",
+    navHome: "Overview",
+    navAbout: "Approach",
+    navServices: "Modalities",
+    navPathway: "Pathway",
+    navReviews: "Outcomes",
+    ctaHeaderBook: "Book Session",
+    ctaWhatsapp: "Book Assessment via WhatsApp",
     ctaInstapay: "Pay via InstaPay",
-    ctaCall: "Call Now",
-    whatsappGreeting: "Hello, I would like to book an appointment with Dr. George Mohsen",
-    heroBadge: "Specialized Care & Motor Rehabilitation",
-    heroTitle: "Dr. George Mohsen Physiotherapy & Rehabilitation",
+    ctaCall: "Call Clinic",
+    whatsappGreeting: "Hello, I would like to book a physiotherapy assessment with Dr. George Mohsen",
+    heroBadge: "Outpatient Physiotherapy & Sports Rehabilitation",
+    heroTitleMain: "Restore precise motion.",
+    heroTitleSub: "Evidence-led rehab from the root cause.",
     heroSubtitle:
-      "We help you restore mobility and relieve pain using the latest physiotherapy modalities and a personalized rehabilitation program tailored safely to your condition.",
-    aboutTag: "About the Specialist",
-    aboutTitle: "Dr. George Mohsen - Physiotherapy Specialist",
-    aboutDesc:
-      "Close follow-up for every case with an integrated treatment plan combining modern medical devices and therapeutic exercises.",
+      "Led by Dr. George Mohsen, our clinic pairs biomechanical assessment, hands-on manual therapy, and modern physical modalities in tailored recovery plans for spine, joint, and post-operative cases.",
+    heroCheck1: "1-on-1 clinical evaluation",
+    heroCheck2: "45–60 min focused sessions",
+    heroCheck3: "Weekly mobility tracking",
+    dossierAria: "Specialist clinical dossier and rehabilitation protocols",
+    dossierRole: "Physiotherapy & Motor Rehabilitation Specialist",
+    dossierAvailable: "Available for booking",
+    anatomyEyebrow: "TARGET REGION · PROTOCOL",
+    anatomyTabsAria: "Select rehabilitation region",
+    regionSpine: "Spine & Disc",
+    regionShoulder: "Shoulder & Neck",
+    regionKnee: "Knee & Sports",
+    regionNerve: "Nerve & Sciatica",
+    specModalitiesLabel: "Primary Modalities",
+    specDurationLabel: "Session Time",
+    dossierCallLink: "Direct call",
+    statStripAria: "Clinic clinical indicators",
+    stat1Label: "SESSION FORMAT",
+    stat1Value: "45–60 min",
+    stat1Note: "1-on-1 assessment & targeted care",
+    stat2Label: "MODALITIES",
+    stat2Value: "04 Systems",
+    stat2Note: "Electro · Kinetic · Manual · Thermal",
+    stat3Label: "CARE PROTOCOL",
+    stat3Value: "03 Phases",
+    stat3Note: "Assess · Relieve · Strengthen",
+    stat4Label: "PATIENT RATING",
+    statReviewCount: (n) => `Based on ${n} verified reviews`,
+    aboutTag: "01 / CLINICAL APPROACH",
+    aboutTitle: "Dr. George Mohsen — Assessment-driven physiotherapy",
     aboutCardSub: "Physiotherapy, Mobility & Sports Rehab",
     aboutBio1:
-      "At our clinic, we focus on accurately diagnosing movement impairments and relieving spine, joint, and muscle pain, alongside post-surgical and sports injury rehabilitation in a scientific, comfortable setting.",
+      "We focus on diagnosing the exact biomechanical driver behind spine, joint, and muscular pain—combining post-surgical and sports injury rehabilitation in a calm clinical setting.",
     aboutBio2:
-      "Every session follows a clear clinical assessment with continuous progress tracking to improve flexibility, strength, and steady pain reduction.",
-    highlight1: "Personalized treatment plan for each case",
-    highlight2: "Modern physiotherapy equipment",
-    highlight3: "Mobility & sports injury rehab",
+      "Every session tracks measurable range-of-motion gains and pain reduction week by week.",
+    highlight1: "Personalized plan per case",
+    highlight1Desc: "Pinpointing movement mechanics before starting therapy rather than generic templates.",
+    highlight2: "Modern physical modalities",
+    highlight2Desc: "Combining Ultrasound and TENS with manual release to accelerate tissue recovery.",
+    highlight3: "Sports & post-op rehab",
+    highlight3Desc: "Safe strength and proprioceptive rebuilding after fractures, ACL repairs, and surgery.",
     highlight4: "Continuous outcome tracking",
-    servicesTag: "Medical Equipment & Modalities",
-    servicesTitle: "Clinic Services & Equipment",
+    highlight4Desc: "Re-testing joint mobility and adapting clinical loads and home exercises every week.",
+    servicesTag: "02 / MODALITIES & EQUIPMENT",
+    servicesTitle: "Therapeutic Modalities in the Clinic",
     servicesDesc:
-      "A comprehensive suite of therapeutic and rehabilitation devices designed to accelerate recovery and relieve pain.",
-    service1Title: "Electrotherapy & Ultrasound Units",
+      "Four integrated physical therapy systems engineered to reduce inflammation, restore joint motion, and rebuild strength.",
+    service1Title: "Electrotherapy & Ultrasound",
     service1Desc:
-      "Muscle stimulation, pain modulation, and therapeutic Ultrasound / TENS devices to reduce inflammation and boost local tissue circulation.",
-    service2Title: "Exercise & Mobility Rehab Equipment",
+      "Targeted muscle stimulation, pain modulation, and Ultrasound / TENS units to calm deep tissue inflammation and boost circulation.",
+    service1Spec: "ULTRASOUND · TENS · EMS",
+    service2Title: "Kinetic & Exercise Rehab",
     service2Desc:
-      "Muscle-strengthening tools, balance balls, and resistance bands to restore joint range of motion and rehabilitate post-fracture and post-op cases.",
+      "Progressive resistance tools, balance stability equipment, and mobility rigs to restore joint range after fractures and surgery.",
+    service2Spec: "ROM · BALANCE · RESISTANCE",
     service3Title: "Manual Therapy Techniques",
     service3Desc:
-      "Specialized hands-on techniques to mobilize joints, release myofascial stiffness, and ease tension on vertebrae and tight muscles.",
-    service4Title: "Thermal & Cryotherapy Modalities",
+      "Precision hands-on joint mobilization and myofascial release to relieve vertebral compression and muscular guarding.",
+    service3Spec: "MOBILIZATION · MYOFASCIAL RELEASE",
+    service4Title: "Thermal & Cryotherapy Care",
     service4Desc:
-      "Hot and cold packs alongside deep heating systems to relax muscles, minimize swelling, and manage acute and chronic pain.",
-    reviewsTag: "Patient Reviews",
-    reviewsTitle: "What Do Patients Say About Their Experience?",
+      "Controlled cryotherapy packs and deep therapeutic heat to ease acute swelling, muscle spasms, and chronic stiffness.",
+    service4Spec: "CRYOTHERAPY · DEEP HEAT",
+    pathwayTag: "03 / CARE PATHWAY",
+    pathwayTitle: "Three Structured Phases to Recovery",
+    pathwayDesc:
+      "A clear clinical progression moving from pain control to functional strength and relapse prevention.",
+    phase1Tag: "Day 01",
+    phase1Title: "Biomechanical Assessment",
+    phase1Desc: "Detailed joint, spine, and muscle screening with baseline range-of-motion testing and timeline planning.",
+    phase2Tag: "Active Relief",
+    phase2Title: "Pain Control & Mobility",
+    phase2Desc: "Hands-on manual therapy and calibrated physical modalities to reduce irritation without overloading tissues.",
+    phase3Tag: "Long-Term",
+    phase3Title: "Strength & Prevention",
+    phase3Desc: "Graduated loading and tailored home exercise programs for a safe return to daily work and sport.",
+    reviewsTag: "04 / PATIENT OUTCOMES",
+    reviewsTitle: "Patient Experiences & Feedback",
     reviewsDesc:
-      "Patient feedback on attentive care, clinical follow-up, and steady recovery across sessions.",
+      "Verified patient reflections on clinical attention, evaluation clarity, and recovery across sessions.",
     supervisorLockedStatus: "You can edit and delete your own reviews from this device",
     supervisorUnlockedStatus: "Supervisor mode active: you can edit or delete any review",
-    supervisorBtnLocked: "Supervisor Only",
-    supervisorBtnUnlocked: "Exit Supervisor Mode",
-    supervisorPrompt: "Enter supervisor code:",
-    supervisorWrongCode: "Incorrect supervisor code.",
+    supervisorBtnLocked: "Supervisor Access",
+    supervisorBtnUnlocked: "Exit Supervisor",
+    supervisorDialogEyebrow: "MODERATION",
+    supervisorDialogTitle: "Unlock Supervisor Mode",
+    supervisorDialogDesc: "Enter the supervisor PIN to edit or remove any patient review.",
+    supervisorPrompt: "Supervisor PIN",
+    supervisorUnlockBtn: "Unlock",
+    supervisorWrongCode: "Incorrect supervisor PIN. Please try again.",
+    deleteDialogEyebrow: "CONFIRMATION",
+    deleteDialogTitle: "Delete Review",
+    deleteConfirm: "Are you sure you want to delete this review? This action cannot be undone.",
     ownBadge: "Your review",
     menuBtnAria: "Review options",
     editOption: "Edit review",
     deleteOption: "Delete review",
     saveEditBtn: "Save changes",
     cancelEditBtn: "Cancel",
-    deleteConfirm: "Are you sure you want to delete this review?",
     emptyReviews: "No reviews yet. Be the first to share your experience!",
-    formTitle: "Add Your Review or Feedback",
+    composerEyebrow: "PATIENT FEEDBACK",
+    formTitle: "Share Your Experience",
+    nameLabel: "Full name",
     namePlaceholder: "Enter your name (e.g., George Mohsen)",
-    ratingPickerLabel: "Select rating:",
+    ratingPickerLabel: "Overall rating",
     starGroupAria: "Star rating",
     starLabels: ["1 star", "2 stars", "3 stars", "4 stars", "5 stars"],
     ratingSummary: (n) => `(${n} of 5 stars)`,
-    commentPlaceholder: "Write your review or experience with the clinic...",
+    commentLabel: "Review",
+    commentPlaceholder: "Write your review or experience with the sessions...",
     submitBtn: "Submit Review",
     submittingBtn: "Submitting...",
-    noteSavedLocal: "Your review has been saved successfully.",
+    noteSavedLocal: "Your review has been saved.",
     noteSavedCloud: "Your review has been saved and synced to the database.",
     noteCloudFallback: "Could not reach the database; saved locally on this device.",
-    noteUpdated: "Review updated successfully.",
-    noteDeleted: "Review deleted successfully.",
-    noteValidationError: "Please enter both your name and comment."
+    noteUpdated: "Review updated.",
+    noteDeleted: "Review deleted.",
+    noteValidationError: "Please enter both your name and comment.",
+    footerPitch: "Specialized outpatient physiotherapy and motor rehabilitation clinic for spine, joint, and sports injuries.",
+    footerStatus: "Booking open daily",
+    footerNavTitle: "Sections",
+    footerContactTitle: "Contact & Booking",
+    footerCopy: "© Dr. George Mohsen Physiotherapy & Rehabilitation Clinic"
   }
 };
 
@@ -263,11 +454,14 @@ const SEED_REVIEWS = [
 
 const state = {
   lang: "ar",
+  theme: "light",
+  region: "spine",
   selectedRating: 5,
   isSupervisorUnlocked: false,
   reviews: [],
   editingId: null,
   openMenuId: null,
+  pendingDeleteId: null,
   deviceId: ""
 };
 
@@ -291,6 +485,16 @@ function getInitialLanguage() {
   } catch {
     return "ar";
   }
+}
+
+function getInitialTheme() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEYS.theme);
+    if (saved === "light" || saved === "dark") return saved;
+  } catch {
+    // Ignore storage access errors
+  }
+  return "light";
 }
 
 function getFirebaseBaseUrl() {
@@ -317,7 +521,7 @@ function writeLocalReviews(reviews) {
   try {
     localStorage.setItem(STORAGE_KEYS.reviews, JSON.stringify(reviews));
   } catch {
-    // Ignore storage quota errors gracefully
+    // Ignore quota errors
   }
 }
 
@@ -457,6 +661,26 @@ function showSyncNote(message) {
   }, 5000);
 }
 
+function createSvgIcon(paths, width = 16, height = 16, fill = "none") {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("width", String(width));
+  svg.setAttribute("height", String(height));
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", fill);
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.5");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+
+  paths.forEach((spec) => {
+    const el = document.createElementNS(SVG_NS, spec.tag);
+    Object.entries(spec.attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+    svg.appendChild(el);
+  });
+  return svg;
+}
+
 function applyClinicConfig(lang) {
   const t = TRANSLATIONS[lang];
   const phoneClean = (CLINIC_CONFIG.phone || "").trim();
@@ -493,6 +717,64 @@ function applyClinicConfig(lang) {
   });
 }
 
+function setTheme(theme) {
+  const nextTheme = theme === "dark" ? "dark" : "light";
+  state.theme = nextTheme;
+  document.documentElement.setAttribute("data-theme", nextTheme);
+  try {
+    localStorage.setItem(STORAGE_KEYS.theme, nextTheme);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function updateAnatomyRegion(regionKey) {
+  const protocol = ANATOMY_PROTOCOLS[regionKey] || ANATOMY_PROTOCOLS.spine;
+  state.region = regionKey in ANATOMY_PROTOCOLS ? regionKey : "spine";
+  const localized = protocol[state.lang] || protocol.ar;
+
+  document.querySelectorAll(".anatomy-tab").forEach((tab) => {
+    const active = tab.dataset.region === state.region;
+    tab.classList.toggle("is-active", active);
+    tab.setAttribute("aria-selected", active ? "true" : "false");
+  });
+
+  document.querySelectorAll(".anat-node").forEach((node) => {
+    node.classList.toggle("is-active", node.dataset.node === state.region);
+  });
+
+  const codeEl = document.getElementById("anatomyProtocolCode");
+  const titleEl = document.getElementById("anatomyTitle");
+  const descEl = document.getElementById("anatomyDesc");
+  const modEl = document.getElementById("anatomyModalities");
+  const durEl = document.getElementById("anatomyDuration");
+
+  if (codeEl) codeEl.textContent = protocol.code;
+  if (titleEl) titleEl.textContent = localized.title;
+  if (descEl) descEl.textContent = localized.desc;
+  if (modEl) modEl.textContent = localized.modalities;
+  if (durEl) durEl.textContent = localized.duration;
+}
+
+function updateRatingStatStrip() {
+  const avgEl = document.getElementById("statAvgRating");
+  const countEl = document.getElementById("statReviewCount");
+  const t = TRANSLATIONS[state.lang];
+  const total = state.reviews.length;
+
+  if (avgEl) {
+    if (total === 0) {
+      avgEl.textContent = "—";
+    } else {
+      const sum = state.reviews.reduce((acc, r) => acc + Math.max(1, Math.min(5, Number(r.rating) || 5)), 0);
+      avgEl.textContent = `${(sum / total).toFixed(1)} / 5.0`;
+    }
+  }
+  if (countEl) {
+    countEl.textContent = t.statReviewCount(total);
+  }
+}
+
 function updateStarPickerUI() {
   const t = TRANSLATIONS[state.lang];
   const buttons = document.querySelectorAll("#starPicker .star-btn");
@@ -512,24 +794,35 @@ function updateStarPickerUI() {
 
 function updateSupervisorUI() {
   const t = TRANSLATIONS[state.lang];
-  const statusEl = document.getElementById("supervisorStatus");
-  const btnEl = document.getElementById("supervisorBtn");
+  const statusPill = document.getElementById("supervisorStatus");
+  const statusText = document.getElementById("supervisorStatusText");
+  const statusDot = statusPill?.querySelector(".status-dot");
   const labelEl = document.getElementById("supervisorBtnLabel");
 
-  if (statusEl) {
-    statusEl.textContent = state.isSupervisorUnlocked
+  if (statusText) {
+    statusText.textContent = state.isSupervisorUnlocked
       ? t.supervisorUnlockedStatus
       : t.supervisorLockedStatus;
-    statusEl.classList.toggle("active", state.isSupervisorUnlocked);
   }
-  if (btnEl) {
-    btnEl.classList.toggle("unlocked", state.isSupervisorUnlocked);
+  if (statusPill) {
+    statusPill.classList.toggle("is-unlocked", state.isSupervisorUnlocked);
+  }
+  if (statusDot) {
+    statusDot.classList.toggle("dot-emerald", state.isSupervisorUnlocked);
+    statusDot.classList.toggle("dot-muted", !state.isSupervisorUnlocked);
   }
   if (labelEl) {
     labelEl.textContent = state.isSupervisorUnlocked
       ? t.supervisorBtnUnlocked
       : t.supervisorBtnLocked;
   }
+}
+
+function getInitials(name) {
+  const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "•";
+  if (parts.length === 1) return parts[0].slice(0, 2);
+  return `${parts[0][0]}${parts[1][0]}`;
 }
 
 function getDisplayReviewContent(review) {
@@ -545,16 +838,37 @@ function getDisplayReviewContent(review) {
   };
 }
 
+function openDialog(dialogId) {
+  const dialog = document.getElementById(dialogId);
+  if (!dialog) return;
+  if (typeof dialog.showModal === "function") {
+    if (!dialog.open) dialog.showModal();
+  } else {
+    dialog.setAttribute("open", "true");
+  }
+}
+
+function closeDialog(dialogId) {
+  const dialog = document.getElementById(dialogId);
+  if (!dialog) return;
+  if (typeof dialog.close === "function" && dialog.open) {
+    dialog.close();
+  } else {
+    dialog.removeAttribute("open");
+  }
+}
+
 function renderReviews() {
   const container = document.getElementById("reviewsList");
   if (!container) return;
 
   const t = TRANSLATIONS[state.lang];
   container.replaceChildren();
+  updateRatingStatStrip();
 
   if (!state.reviews.length) {
     const emptyMsg = document.createElement("p");
-    emptyMsg.className = "section-desc";
+    emptyMsg.className = "section-lead";
     emptyMsg.textContent = t.emptyReviews;
     container.appendChild(emptyMsg);
     return;
@@ -566,14 +880,21 @@ function renderReviews() {
     const display = getDisplayReviewContent(review);
     const ratingVal = Math.max(1, Math.min(5, Number(review.rating) || 5));
 
-    const card = document.createElement("div");
+    const card = document.createElement("article");
     card.className = "review-card";
 
     const header = document.createElement("div");
     header.className = "review-header";
 
-    const authorWrap = document.createElement("div");
+    const author = document.createElement("div");
+    author.className = "review-author";
 
+    const initials = document.createElement("span");
+    initials.className = "review-initials";
+    initials.setAttribute("aria-hidden", "true");
+    initials.textContent = getInitials(display.name);
+
+    const authorMeta = document.createElement("div");
     const nameRow = document.createElement("span");
     nameRow.className = "patient-name";
     nameRow.textContent = display.name;
@@ -585,18 +906,26 @@ function renderReviews() {
       nameRow.appendChild(ownBadge);
     }
 
-    const starsWrap = document.createElement("span");
+    const starsWrap = document.createElement("div");
     starsWrap.className = "stars";
     starsWrap.setAttribute("aria-label", `${ratingVal} / 5`);
     for (let i = 1; i <= 5; i += 1) {
-      const starIcon = document.createElement("i");
-      starIcon.className = i <= ratingVal ? "fa-solid fa-star" : "fa-regular fa-star";
-      starsWrap.appendChild(starIcon);
+      const isFilled = i <= ratingVal;
+      const starSvg = createSvgIcon(
+        [{ tag: "polygon", attrs: { points: "12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" } }],
+        14,
+        14,
+        isFilled ? "currentColor" : "none"
+      );
+      starSvg.classList.add(isFilled ? "star-svg-filled" : "star-svg-empty");
+      starsWrap.appendChild(starSvg);
     }
 
-    authorWrap.appendChild(nameRow);
-    authorWrap.appendChild(starsWrap);
-    header.appendChild(authorWrap);
+    authorMeta.appendChild(nameRow);
+    authorMeta.appendChild(starsWrap);
+    author.appendChild(initials);
+    author.appendChild(authorMeta);
+    header.appendChild(author);
 
     if (canModify) {
       const actions = document.createElement("div");
@@ -606,30 +935,49 @@ function renderReviews() {
       dotsBtn.type = "button";
       dotsBtn.className = "dots-btn";
       dotsBtn.setAttribute("aria-label", t.menuBtnAria);
-      const dotsIcon = document.createElement("i");
-      dotsIcon.className = "fa-solid fa-ellipsis-vertical";
-      dotsBtn.appendChild(dotsIcon);
+      dotsBtn.appendChild(
+        createSvgIcon([
+          { tag: "circle", attrs: { cx: "12", cy: "12", r: "1" } },
+          { tag: "circle", attrs: { cx: "12", cy: "5", r: "1" } },
+          { tag: "circle", attrs: { cx: "12", cy: "19", r: "1" } }
+        ])
+      );
 
       const menu = document.createElement("div");
       menu.className = `dots-menu${state.openMenuId === review.id ? " open" : ""}`;
 
       const editBtn = document.createElement("button");
       editBtn.type = "button";
-      const editIcon = document.createElement("i");
-      editIcon.className = "fa-regular fa-pen-to-square";
+      editBtn.appendChild(
+        createSvgIcon(
+          [
+            { tag: "path", attrs: { d: "M12 20h9" } },
+            { tag: "path", attrs: { d: "M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" } }
+          ],
+          14,
+          14
+        )
+      );
       const editText = document.createElement("span");
       editText.textContent = t.editOption;
-      editBtn.appendChild(editIcon);
       editBtn.appendChild(editText);
 
       const deleteBtn = document.createElement("button");
       deleteBtn.type = "button";
       deleteBtn.className = "delete-option";
-      const delIcon = document.createElement("i");
-      delIcon.className = "fa-regular fa-trash-can";
+      deleteBtn.appendChild(
+        createSvgIcon(
+          [
+            { tag: "path", attrs: { d: "M3 6h18" } },
+            { tag: "path", attrs: { d: "M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" } },
+            { tag: "path", attrs: { d: "M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" } }
+          ],
+          14,
+          14
+        )
+      );
       const delText = document.createElement("span");
       delText.textContent = t.deleteOption;
-      deleteBtn.appendChild(delIcon);
       deleteBtn.appendChild(delText);
 
       dotsBtn.addEventListener("click", (event) => {
@@ -645,19 +993,12 @@ function renderReviews() {
         renderReviews();
       });
 
-      deleteBtn.addEventListener("click", async (event) => {
+      deleteBtn.addEventListener("click", (event) => {
         event.stopPropagation();
         state.openMenuId = null;
-        if (!window.confirm(t.deleteConfirm)) {
-          renderReviews();
-          return;
-        }
-        await deleteReviewById(review.id);
-        if (state.editingId === review.id) {
-          state.editingId = null;
-        }
-        showSyncNote(t.noteDeleted);
+        state.pendingDeleteId = review.id;
         renderReviews();
+        openDialog("deleteDialog");
       });
 
       menu.appendChild(editBtn);
@@ -679,7 +1020,7 @@ function renderReviews() {
       editBox.className = "edit-box";
 
       const textarea = document.createElement("textarea");
-      textarea.className = "form-control";
+      textarea.className = "field-control field-textarea";
       textarea.value = display.comment;
 
       const editActions = document.createElement("div");
@@ -687,12 +1028,12 @@ function renderReviews() {
 
       const saveBtn = document.createElement("button");
       saveBtn.type = "button";
-      saveBtn.className = "btn-save-edit";
+      saveBtn.className = "btn-primary btn-sm";
       saveBtn.textContent = t.saveEditBtn;
 
       const cancelBtn = document.createElement("button");
       cancelBtn.type = "button";
-      cancelBtn.className = "btn-cancel-edit";
+      cancelBtn.className = "btn-outline btn-sm";
       cancelBtn.textContent = t.cancelEditBtn;
 
       saveBtn.addEventListener("click", async () => {
@@ -762,14 +1103,16 @@ function setLanguage(lang) {
   if (langLabel) langLabel.textContent = t.langToggleLabel;
 
   applyClinicConfig(nextLang);
+  updateAnatomyRegion(state.region);
   updateStarPickerUI();
   updateSupervisorUI();
   renderReviews();
 }
 
-function setupNavigationBehavior() {
-  const menuToggle = document.getElementById("menu-toggle");
-  const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
+function setupNavigationAndReveal() {
+  const navLinks = Array.from(document.querySelectorAll(".site-nav .nav-link[href^='#']"));
+  const mobileDrawer = document.getElementById("mobileDrawer");
+  const mobileBtn = document.getElementById("mobileMenuBtn");
 
   const setActiveNav = (hash) => {
     navLinks.forEach((link) => {
@@ -777,24 +1120,50 @@ function setupNavigationBehavior() {
     });
   };
 
-  document.querySelectorAll(".nav-links a").forEach((link) => {
+  const setDrawerOpen = (open) => {
+    if (!mobileDrawer || !mobileBtn) return;
+    mobileDrawer.hidden = !open;
+    mobileBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+
+  if (mobileBtn) {
+    mobileBtn.addEventListener("click", () => {
+      setDrawerOpen(mobileDrawer ? mobileDrawer.hidden : false);
+    });
+  }
+
+  document.querySelectorAll("[data-close-drawer]").forEach((el) => {
+    el.addEventListener("click", () => setDrawerOpen(false));
+  });
+
+  document.querySelectorAll("[data-drawer-link]").forEach((link) => {
     link.addEventListener("click", () => {
-      if (menuToggle) {
-        menuToggle.checked = false;
-      }
+      setDrawerOpen(false);
       const href = link.getAttribute("href");
-      if (href && href.startsWith("#")) {
-        setActiveNav(href);
-      }
+      if (href && href.startsWith("#")) setActiveNav(href);
     });
   });
 
-  const sections = ["home", "about", "services", "reviews"]
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      const href = link.getAttribute("href");
+      if (href && href.startsWith("#")) setActiveNav(href);
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && mobileDrawer && !mobileDrawer.hidden) {
+      setDrawerOpen(false);
+      mobileBtn?.focus();
+    }
+  });
+
+  const sections = ["home", "about", "services", "pathway", "reviews"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
   if ("IntersectionObserver" in window && sections.length) {
-    const observer = new IntersectionObserver(
+    const navObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -802,19 +1171,52 @@ function setupNavigationBehavior() {
           }
         });
       },
-      { rootMargin: "-35% 0px -55% 0px", threshold: 0.01 }
+      { rootMargin: "-30% 0px -60% 0px", threshold: 0.01 }
     );
-    sections.forEach((sec) => observer.observe(sec));
+    sections.forEach((sec) => navObserver.observe(sec));
+  }
+
+  const revealEls = Array.from(document.querySelectorAll(".reveal"));
+  if ("IntersectionObserver" in window && revealEls.length) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    revealEls.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 }
 
 function bindEvents() {
+  const themeToggleBtn = document.getElementById("themeToggleBtn");
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", () => {
+      setTheme(state.theme === "dark" ? "light" : "dark");
+    });
+  }
+
   const langToggleBtn = document.getElementById("langToggleBtn");
   if (langToggleBtn) {
     langToggleBtn.addEventListener("click", () => {
       setLanguage(state.lang === "ar" ? "en" : "ar");
     });
   }
+
+  document.querySelectorAll(".anatomy-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      if (tab.dataset.region) {
+        updateAnatomyRegion(tab.dataset.region);
+      }
+    });
+  });
 
   document.querySelectorAll("#starPicker .star-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -825,9 +1227,12 @@ function bindEvents() {
   });
 
   const supervisorBtn = document.getElementById("supervisorBtn");
+  const supervisorPinInput = document.getElementById("supervisorPinInput");
+  const supervisorPinError = document.getElementById("supervisorPinError");
+  const supervisorDialogForm = document.getElementById("supervisorDialogForm");
+
   if (supervisorBtn) {
     supervisorBtn.addEventListener("click", () => {
-      const t = TRANSLATIONS[state.lang];
       if (state.isSupervisorUnlocked) {
         state.isSupervisorUnlocked = false;
         state.editingId = null;
@@ -836,17 +1241,53 @@ function bindEvents() {
         renderReviews();
         return;
       }
-      const entered = window.prompt(t.supervisorPrompt);
-      if (entered === null) return;
-      if (entered.trim() === String(CLINIC_CONFIG.supervisorCode)) {
+      if (supervisorPinInput) supervisorPinInput.value = "";
+      if (supervisorPinError) supervisorPinError.hidden = true;
+      openDialog("supervisorDialog");
+      window.setTimeout(() => supervisorPinInput?.focus(), 40);
+    });
+  }
+
+  if (supervisorDialogForm) {
+    supervisorDialogForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const t = TRANSLATIONS[state.lang];
+      const entered = (supervisorPinInput?.value || "").trim();
+      if (entered === String(CLINIC_CONFIG.supervisorCode)) {
         state.isSupervisorUnlocked = true;
+        if (supervisorPinError) supervisorPinError.hidden = true;
+        closeDialog("supervisorDialog");
         updateSupervisorUI();
         renderReviews();
-      } else {
-        window.alert(t.supervisorWrongCode);
+      } else if (supervisorPinError) {
+        supervisorPinError.textContent = t.supervisorWrongCode;
+        supervisorPinError.hidden = false;
+        supervisorPinInput?.focus();
       }
     });
   }
+
+  const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
+  if (confirmDeleteBtn) {
+    confirmDeleteBtn.addEventListener("click", async () => {
+      const targetId = state.pendingDeleteId;
+      state.pendingDeleteId = null;
+      closeDialog("deleteDialog");
+      if (!targetId) return;
+      await deleteReviewById(targetId);
+      if (state.editingId === targetId) state.editingId = null;
+      showSyncNote(TRANSLATIONS[state.lang].noteDeleted);
+      renderReviews();
+    });
+  }
+
+  document.querySelectorAll("[data-close-dialog]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.closeDialog;
+      if (id === "deleteDialog") state.pendingDeleteId = null;
+      if (id) closeDialog(id);
+    });
+  });
 
   const commentForm = document.getElementById("commentForm");
   if (commentForm) {
@@ -899,8 +1340,9 @@ function bindEvents() {
 
 async function initApp() {
   state.deviceId = getDeviceId();
+  setTheme(getInitialTheme());
   const initialLang = getInitialLanguage();
-  setupNavigationBehavior();
+  setupNavigationAndReveal();
   bindEvents();
   setLanguage(initialLang);
   await fetchAllReviews();

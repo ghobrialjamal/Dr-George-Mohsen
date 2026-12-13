@@ -1,31 +1,25 @@
-# Dr. George Mohsen Physiotherapy Clinic Website
+# Dr. George Mohsen Physiotherapy & Rehabilitation Clinic
 
-A responsive, bilingual (**Arabic RTL** & **English LTR**) static website for **Dr. George Mohsen (`د. جورج محسن`) — Physiotherapy & Rehabilitation**, engineered as a clean, modular Vanilla HTML5 / CSS3 / JavaScript implementation.
+An original, bilingual (**Arabic RTL** & **English LTR**) clinical web application built using the **Clinical Biokinetics** design profile ([DESIGN.md](./DESIGN.md)) grounded in `slopless-ui-skills` engineering principles.
 
-## Design System & Architecture
+## Architecture & Clinical Design
 
-- **Tech Stack**: Zero-dependency static HTML5, CSS3, and Vanilla JavaScript (`index.html`, `styles.css`, `script.js`), plus Google Fonts (`Cairo` 400/600/700/800) and Font Awesome `6.4.0`.
-- **Color Palette**:
-  - Primary Navy: `#023e8a`
-  - Medical Blue: `#0077b6` / Cyan Stop: `#0096c7`
-  - Light Surface Tints: `#f4f8fb`, `#f0f9ff`, `#e0f2fe`, `#dbeafe`, `#bae6fd`
-  - WhatsApp CTA Gradient: `linear-gradient(135deg, #198754, #0096c7)`
-  - InstaPay CTA Gradient: `linear-gradient(to top right, #3b1d82, #b5179e)`
-  - Neutrals & Semantic Accents: `#ffffff`, `#f8fafc`, `#f1f5f9`, `#e2e8f0`, `#cbd5e1`, `#475569`, `#334155`, `#0f172a`, Star Gold `#f59e0b`, Supervisor Green `#15803d` / `#dcfce7`, Delete Red `#dc2626` / `#fef2f2`.
-- **Page Sections**:
-  1. **Sticky Navbar**: Clinic avatar & title, section anchor links (`Home`, `About`, `Services & Devices`, `Patient Reviews`, `Contact`), live `Arabic / English` language toggle pill, WhatsApp CTA button, and CSS-driven mobile slide-down drawer (`<= 900px`).
-  2. **Hero (`#home`)**: Full-width animated medical background with translucent blue gradient overlay, glassmorphic specialty badge (`backdrop-filter: blur(6px)`), headline, subtitle, and three action buttons (WhatsApp, InstaPay, Direct Call).
-  3. **About (`#about`)**: Two-column specialist profile card and clinical biography with four highlight boxes.
-  4. **Services & Equipment (`#services`)**: Four responsive cards covering Electrotherapy & Ultrasound (`Ultrasound / TENS`), Exercise & Mobility Rehab, Manual Therapy, and Thermal/Cryotherapy.
-  5. **Patient Reviews (`#reviews`)**:
-     - Client-side device ownership (`authorDeviceId`) so visitors can edit or delete their own reviews via a 3-dots menu (`⋮`).
-     - Supervisor moderation mode (`#supervisorBtn`) unlocked by PIN to edit or delete any review.
-     - Interactive 1–5 star picker and review submission form.
-     - Out-of-the-box `localStorage` persistence seeded with 6 physiotherapy reviews, with an optional Firebase Realtime Database REST sync slot.
+- **Tech Stack**: Dependency-free Vanilla HTML5, CSS3, and Vanilla JavaScript (`index.html`, `styles.css`, `script.js`) paired with `Plus Jakarta Sans`, `IBM Plex Sans Arabic`, `IBM Plex Mono`, and crisp `1.5px`-stroke inline SVGs.
+- **Light & Dark Clinical Themes**: Light-first neutral surfaces (`#FAFAFA` / `#FFFFFF` / `#F4F5F6`) with full dark-mode parity (`#0A0C0D` / `#111416`) and a single Medical Eucalyptus Teal brand accent (`#0F766E`).
+- **Interactive Clinical Sections**:
+  1. **Asymmetric Hero & Interactive Clinical Dossier (`#home`)**: Specialist availability badge, strict CTA hierarchy (WhatsApp primary, InstaPay & Call secondary), plus an interactive musculoskeletal region selector (`Spine & Disc`, `Shoulder & Neck`, `Knee & Sports`, `Nerve & Sciatica`) with live SVG anatomical targeting and protocol specs.
+  2. **Hairline Stat Strip**: `tabular-nums` clinical telemetry showing session duration, active modalities, 3-phase care protocol, and live patient rating computed from reviews.
+  3. **Clinical Approach (`#about`)**: Specialist biography and 4 hairline-divided clinical pillars.
+  4. **Therapeutic Modalities (`#services`)**: `2×2` architectural bento grid (`MOD-01` through `MOD-04`) covering Electrotherapy & Ultrasound, Kinetic Rehab, Manual Therapy, and Thermal/Cryotherapy.
+  5. **3-Phase Rehabilitation Pathway (`#pathway`)**: Assessment, Pain Control & Mobility, and Strength & Prevention.
+  6. **Patient Outcomes & Moderation Ledger (`#reviews`)**:
+     - Client-side device ownership (`authorDeviceId`) allowing visitors to edit or delete their own reviews.
+     - Accessible `<dialog>` modals for Supervisor PIN unlock and review deletion confirmation.
+     - Out-of-the-box `localStorage` persistence seeded with 6 physiotherapy reviews, plus an optional Firebase Realtime Database REST integration slot.
 
 ## Quick Customization (`CLINIC_CONFIG`)
 
-Open `script.js` and edit the `CLINIC_CONFIG` object at the top of the file:
+Edit `CLINIC_CONFIG` at the top of `script.js`:
 
 ```js
 const CLINIC_CONFIG = {
@@ -38,17 +32,16 @@ const CLINIC_CONFIG = {
 };
 ```
 
-- **`phone` & `whatsappNumber`**: Clinic phone number (`tel:` and `wa.me/` links).
-- **`instapayUrl`**: Direct InstaPay payment link.
-- **`avatarUrl`**: Path or URL to the doctor's portrait (falls back automatically to `./assets/doctor-avatar.svg`).
-- **`supervisorCode`**: PIN entered in the `للمشرف فقط` / `Supervisor Only` prompt to manage all reviews.
-- **`firebaseDatabaseUrl`**: Leave `""` for local browser storage + seeded reviews, or set to your Firebase Realtime Database URL (for example `https://your-project-default-rtdb.firebaseio.com`) to enable live REST synchronization (`GET`/`POST`/`PATCH`/`DELETE` on `/reviews.json` and `/reviews/<id>.json`).
+- **`phone` & `whatsappNumber`**: Clinic phone number for `tel:` and `wa.me/` links.
+- **`instapayUrl`**: Direct InstaPay payment URL.
+- **`avatarUrl`**: Path or URL to the specialist's portrait (automatically falls back to `./assets/doctor-avatar.svg`).
+- **`supervisorCode`**: PIN used in the accessible Supervisor Unlock dialog (`#supervisorDialog`).
+- **`firebaseDatabaseUrl`**: Leave `""` for browser `localStorage`, or provide your Firebase Realtime Database URL (e.g. `https://your-project-default-rtdb.firebaseio.com`) for live REST sync across visitors.
 
-## Local Preview & GitHub Pages Deployment
+## Local Preview & GitHub Pages
 
-1. Preview locally using any static file server:
-   ```bash
-   python -m http.server 8090
-   ```
-   Then open `http://localhost:8090/`.
-2. To deploy on **GitHub Pages**, push `index.html`, `styles.css`, `script.js`, `README.md`, and `assets/` to your repository's `main` branch and enable **Settings → Pages → Deploy from a branch (`main` / `/root`)**.
+```bash
+python -m http.server 8090
+```
+
+Live production site: https://ghobrialjamal.github.io/Dr-George-Mohsen/

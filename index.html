@@ -1,253 +1,720 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>عيادة د. جورج محسن - علاج طبيعي</title>
+  <title>عيادة د. جورج محسن - العلاج الطبيعي والتأهيل الحركي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 
-  <header class="navbar">
-    <div class="nav-container">
-      <a href="#home" class="logo">
-        <img class="logo-icon" data-clinic-avatar src="./assets/doctor-avatar.svg" alt="د. جورج محسن">
-        <div class="logo-text">
-          <span class="dr-name" data-i18n="brandName">د. جورج محسن</span>
-          <span class="dr-specialty" data-i18n="brandSpecialty">علاج طبيعي</span>
-        </div>
+  <!-- Sticky Clinical Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"/>
+            <path d="M8 7h8"/>
+            <path d="M7 12h10"/>
+            <path d="M8 17h8"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brandName">د. جورج محسن</span>
+          <span class="brand-sub" data-i18n="brandSpecialty">علاج طبيعي وتأهيل</span>
+        </span>
+        <span class="mono-chip">PT · MSK</span>
       </a>
 
-      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="القائمة">
-
-      <nav class="nav-links" aria-label="التنقل الرئيسي" data-i18n-aria="navAria">
-        <a href="#home" class="active" data-i18n="navHome">الرئيسية</a>
-        <a href="#about" data-i18n="navAbout">عن الطبيب</a>
-        <a href="#services" data-i18n="navServices">الخدمات والأجهزة</a>
-        <a href="#reviews" data-i18n="navReviews">آراء المرضى</a>
-        <a href="tel:+201200000000" data-clinic-tel data-i18n="navContact">تواصل معنا</a>
-        <a href="#" data-clinic-whatsapp target="_blank" rel="noopener noreferrer" class="btn-book mobile-btn">
-          <i class="fa-brands fa-whatsapp"></i>
-          <span data-i18n="navWhatsappMobile">تواصل على الوتساب</span>
-        </a>
+      <nav class="site-nav" aria-label="التنقل الرئيسي" data-i18n-aria="navAria">
+        <a href="#home" class="nav-link active" data-i18n="navHome">الرئيسية</a>
+        <a href="#about" class="nav-link" data-i18n="navAbout">المنهج العلاجي</a>
+        <a href="#services" class="nav-link" data-i18n="navServices">الأجهزة والتقنيات</a>
+        <a href="#pathway" class="nav-link" data-i18n="navPathway">مسار التأهيل</a>
+        <a href="#reviews" class="nav-link" data-i18n="navReviews">نتائج المرضى</a>
       </nav>
 
-      <div class="nav-actions">
-        <button type="button" id="langToggleBtn" class="btn-lang" aria-label="Switch language">
-          <i class="fa-solid fa-globe"></i>
+      <div class="header-actions">
+        <button type="button" id="themeToggleBtn" class="btn-icon" aria-label="تبديل المظهر" data-i18n-aria="themeToggleAria">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/><path d="M12 20v2"/>
+            <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+            <path d="M2 12h2"/><path d="M20 12h2"/>
+            <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <button type="button" id="langToggleBtn" class="btn-outline btn-sm" aria-label="Switch to English">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+            <path d="M2 12h20"/>
+          </svg>
           <span id="langToggleLabel">English</span>
         </button>
 
-        <a href="#" data-clinic-whatsapp target="_blank" rel="noopener noreferrer" class="btn-book desktop-btn">
-          <i class="fa-brands fa-whatsapp"></i>
-          <span data-i18n="ctaWhatsapp">تواصل عبر الوتساب</span>
+        <a href="#" data-clinic-whatsapp target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm header-cta">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+          </svg>
+          <span data-i18n="ctaHeaderBook">احجز جلسة</span>
         </a>
 
-        <label for="menu-toggle" class="hamburger" aria-label="فتح القائمة" data-i18n-aria="menuAria">
-          <i class="fa-solid fa-bars"></i>
-        </label>
+        <button type="button" id="mobileMenuBtn" class="btn-icon mobile-trigger" aria-expanded="false" aria-controls="mobileDrawer" aria-label="فتح القائمة" data-i18n-aria="menuAria">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="8" y2="8"/>
+            <line x1="4" x2="20" y1="16" y2="16"/>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <section id="home" class="hero-section">
-    <div class="hero-content">
-      <span class="hero-badge" data-i18n="heroBadge">رعاية متخصصة وتأهيل حركي</span>
-      <h1 class="hero-title" data-i18n="heroTitle">د. جورج محسن للعلاج الطبيعي والتأهيل</h1>
-      <p class="hero-subtitle" data-i18n="heroSubtitle">
-        نساعدك على استعادة حركتك وتخفيف الألم بأحدث وسائل العلاج الطبيعي والبرنامج التأهيلي المناسب لحالتك بكل أمان واهتمام.
-      </p>
-      <div class="hero-buttons">
-        <a href="#" data-clinic-whatsapp target="_blank" rel="noopener noreferrer" class="btn-book">
-          <i class="fa-brands fa-whatsapp"></i>
-          <span data-i18n="ctaWhatsapp">تواصل عبر الوتساب</span>
-        </a>
-
-        <a href="#" data-clinic-instapay target="_blank" rel="noopener noreferrer" class="btn-book btn-instapay">
-          <i class="fa-solid fa-building-columns"></i>
-          <span data-i18n="ctaInstapay">ادفع عبر InstaPay</span>
-        </a>
-
-        <a href="tel:+201200000000" data-clinic-tel class="btn-hero-call">
-          <i class="fa-solid fa-phone"></i>
-          <span data-i18n="ctaCall">اتصل الآن</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="about" class="about-section section-padding">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag" data-i18n="aboutTag">عن الطبيب</span>
-        <h2 class="section-title" data-i18n="aboutTitle">د. جورج محسن - أخصائي العلاج الطبيعي</h2>
-        <p class="section-desc" data-i18n="aboutDesc">
-          متابعة دقيقة لكل حالة ووضع خطة علاجية متكاملة تجمع بين الأجهزة الطبية الحديثة والتمارين التأهيلية.
-        </p>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-card-img">
-          <img data-clinic-avatar src="./assets/doctor-avatar.svg" alt="د. جورج محسن">
-          <h3 class="about-card-title" data-i18n="brandName">د. جورج محسن</h3>
-          <p class="about-card-sub" data-i18n="aboutCardSub">علاج طبيعي وتأهيل حركي وإصابات</p>
-        </div>
-
-        <div>
-          <p class="about-bio about-bio--spaced" data-i18n="aboutBio1">
-            نركز في العيادة على تشخيص المشكلة الحركية بدقة وتخفيف آلام العمود الفقري والمفاصل والعضلات، مع برامج تأهيل ما بعد العمليات والإصابات الرياضية بأسلوب علمي ومريح للمريض.
-          </p>
-          <p class="about-bio" data-i18n="aboutBio2">
-            كل جلسة بتتم وفق تقييم واضح لحالة المريض ومتابعة مستمرة لتحسن الحركة والمرونة وتقليل الألم تدريجياً.
-          </p>
-
-          <div class="about-highlights">
-            <div class="highlight-box">
-              <i class="fa-solid fa-user-doctor"></i>
-              <span data-i18n="highlight1">خطة علاج مخصصة لكل حالة</span>
-            </div>
-            <div class="highlight-box">
-              <i class="fa-solid fa-bolt"></i>
-              <span data-i18n="highlight2">أجهزة علاج طبيعي حديثة</span>
-            </div>
-            <div class="highlight-box">
-              <i class="fa-solid fa-person-running"></i>
-              <span data-i18n="highlight3">تأهيل حركي وإصابات</span>
-            </div>
-            <div class="highlight-box">
-              <i class="fa-solid fa-heart-pulse"></i>
-              <span data-i18n="highlight4">متابعة مستمرة للنتائج</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="services" class="services-section section-padding">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag" data-i18n="servicesTag">الأجهزة والمعدات الطبية</span>
-        <h2 class="section-title" data-i18n="servicesTitle">الخدمات والأجهزة المستخدمة في العيادة</h2>
-        <p class="section-desc" data-i18n="servicesDesc">
-          مجموعة متكاملة من الأجهزة والمعدات العلاجية والتأهيلية لدعم سرعة التعافي وتخفيف الألم.
-        </p>
-      </div>
-
-      <div class="cards-grid">
-        <div class="info-card">
-          <div class="card-icon">
-            <i class="fa-solid fa-wave-square"></i>
-          </div>
-          <h3 data-i18n="service1Title">أجهزة العلاج الكهربائي والموجات فوق الصوتية</h3>
-          <p data-i18n="service1Desc">
-            أجهزة تنبيه عضلي وتسكين ألم وموجات فوق صوتية (Ultrasound / TENS) لتقليل الالتهابات وتحسين الدورة الدموية في الأنسجة.
-          </p>
-        </div>
-
-        <div class="info-card">
-          <div class="card-icon">
-            <i class="fa-solid fa-dumbbell"></i>
-          </div>
-          <h3 data-i18n="service2Title">معدات التمارين والتأهيل الحركي</h3>
-          <p data-i18n="service2Desc">
-            أدوات تقوية العضلات، كرات التوازن، والأشرطة المرنة لاستعادة المدى الحركي للمفاصل وتأهيل ما بعد الكسور والعمليات.
-          </p>
-        </div>
-
-        <div class="info-card">
-          <div class="card-icon">
-            <i class="fa-solid fa-hands"></i>
-          </div>
-          <h3 data-i18n="service3Title">تقنيات العلاج اليدوي (Manual Therapy)</h3>
-          <p data-i18n="service3Desc">
-            أساليب يدوية متخصصة لتحسين حركة المفاصل وفك التيبّس العضلي وتخفيف الضغط على الفقرات والعضلات المشدودة.
-          </p>
-        </div>
-
-        <div class="info-card">
-          <div class="card-icon">
-            <i class="fa-solid fa-temperature-high"></i>
-          </div>
-          <h3 data-i18n="service4Title">وسائل العلاج الحراري والبارد</h3>
-          <p data-i18n="service4Desc">
-            كمادات حرارية وباردة وأجهزة تسخين عميق للمساعدة في استرخاء العضلات وتقليل التورم والآلام الحادة والمزمنة.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="reviews" class="reviews-section section-padding">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag" data-i18n="reviewsTag">آراء المرضى</span>
-        <h2 class="section-title" data-i18n="reviewsTitle">ماذا يقول المرضى عن تجربتهم؟</h2>
-        <p class="section-desc" data-i18n="reviewsDesc">
-          آراء وتعليقات المرضى حول المتابعة والاهتمام وتحسن الحالة خلال الجلسات.
-        </p>
-      </div>
-
-      <div class="reviews-toolbar">
-        <span id="supervisorStatus" class="supervisor-status">يمكنك تعديل وحذف تعليقاتك الخاصة من هذا الجهاز</span>
-        <button type="button" id="supervisorBtn" class="btn-supervisor">
-          <i class="fa-solid fa-user-shield"></i>
-          <span id="supervisorBtnLabel">للمشرف فقط</span>
+  <!-- Mobile Navigation Sheet -->
+  <div id="mobileDrawer" class="mobile-sheet" hidden>
+    <div class="mobile-sheet-backdrop" data-close-drawer></div>
+    <div class="mobile-sheet-panel" role="dialog" aria-modal="true" aria-label="القائمة الرئيسية" data-i18n-aria="navAria">
+      <div class="mobile-sheet-head">
+        <span class="mono-eyebrow" data-i18n="brandName">د. جورج محسن</span>
+        <button type="button" class="btn-icon" data-close-drawer aria-label="إغلاق" data-i18n-aria="closeAria">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
         </button>
       </div>
-
-      <div id="reviewsList" class="reviews-grid"></div>
-
-      <div class="comment-box">
-        <h3 data-i18n="formTitle">أضف تعليقك أو رأيك</h3>
-        <form id="commentForm">
-          <div class="form-group">
-            <input
-              type="text"
-              id="patientNameInput"
-              class="form-control"
-              placeholder="اكتب اسمك (مثال: جورج محسن)"
-              data-i18n-placeholder="namePlaceholder"
-              required
-            >
-          </div>
-
-          <div class="rating-picker">
-            <span class="rating-label" data-i18n="ratingPickerLabel">اختر التقييم:</span>
-            <div id="starPicker" class="star-buttons" role="radiogroup" aria-label="تقييم النجوم" data-i18n-aria="starGroupAria">
-              <button type="button" class="star-btn selected" data-rating="1" aria-label="نجمة واحدة"><i class="fa-solid fa-star"></i></button>
-              <button type="button" class="star-btn selected" data-rating="2" aria-label="نجمتان"><i class="fa-solid fa-star"></i></button>
-              <button type="button" class="star-btn selected" data-rating="3" aria-label="3 نجوم"><i class="fa-solid fa-star"></i></button>
-              <button type="button" class="star-btn selected" data-rating="4" aria-label="4 نجوم"><i class="fa-solid fa-star"></i></button>
-              <button type="button" class="star-btn selected" data-rating="5" aria-label="5 نجوم"><i class="fa-solid fa-star"></i></button>
-            </div>
-            <span id="ratingText" class="rating-label">(5 من 5 نجوم)</span>
-          </div>
-
-          <div class="form-group">
-            <textarea
-              id="patientCommentInput"
-              class="form-control"
-              placeholder="اكتب تعليقك أو تجربتك مع العيادة..."
-              data-i18n-placeholder="commentPlaceholder"
-              required
-            ></textarea>
-          </div>
-
-          <button type="submit" id="submitReviewBtn" class="btn-book">
-            <i class="fa-regular fa-paper-plane"></i>
-            <span data-i18n="submitBtn">إرسال التعليق</span>
-          </button>
-
-          <p id="syncNote" class="sync-note" role="status" aria-live="polite"></p>
-        </form>
+      <nav class="mobile-sheet-links">
+        <a href="#home" data-drawer-link data-i18n="navHome">الرئيسية</a>
+        <a href="#about" data-drawer-link data-i18n="navAbout">المنهج العلاجي</a>
+        <a href="#services" data-drawer-link data-i18n="navServices">الأجهزة والتقنيات</a>
+        <a href="#pathway" data-drawer-link data-i18n="navPathway">مسار التأهيل</a>
+        <a href="#reviews" data-drawer-link data-i18n="navReviews">نتائج المرضى</a>
+      </nav>
+      <div class="mobile-sheet-actions">
+        <a href="#" data-clinic-whatsapp target="_blank" rel="noopener noreferrer" class="btn-primary btn-full">
+          <span data-i18n="ctaWhatsapp">احجز تقييمك عبر واتساب</span>
+        </a>
+        <a href="tel:+201200000000" data-clinic-tel class="btn-outline btn-full">
+          <span data-i18n="ctaCall">اتصال مباشر بالعيادة</span>
+        </a>
+        <a href="#" data-clinic-instapay target="_blank" rel="noopener noreferrer" class="btn-outline btn-full">
+          <span data-i18n="ctaInstapay">الدفع عبر InstaPay</span>
+        </a>
       </div>
     </div>
-  </section>
+  </div>
+
+  <main>
+    <!-- Asymmetric 12-Column Clinical Hero -->
+    <section id="home" class="hero">
+      <div class="hero-wash" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="status-pill">
+            <span class="status-dot dot-emerald" aria-hidden="true"></span>
+            <span data-i18n="heroBadge">عيادة العلاج الطبيعي والتأهيل الحركي وإصابات الملاعب</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-title-strong" data-i18n="heroTitleMain">استعادة الحركة الدقيقة.</span>
+            <span class="hero-title-muted" data-i18n="heroTitleSub">تأهيل علمي يخفف الألم من الجذر.</span>
+          </h1>
+
+          <p class="hero-lead" data-i18n="heroSubtitle">
+            بإشراف د. جورج محسن، نجمع بين التقييم الحركي السريري والعلاج اليدوي والأجهزة الطبية الحديثة في برنامج تأهيلي مخصص لحالات العمود الفقري والمفاصل وما بعد العمليات.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#" data-clinic-whatsapp target="_blank" rel="noopener noreferrer" class="btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+              </svg>
+              <span data-i18n="ctaWhatsapp">احجز تقييمك عبر واتساب</span>
+            </a>
+
+            <a href="#" data-clinic-instapay target="_blank" rel="noopener noreferrer" class="btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="14" x="2" y="5" rx="2"/>
+                <line x1="2" x2="22" y1="10" y2="10"/>
+              </svg>
+              <span data-i18n="ctaInstapay">الدفع عبر InstaPay</span>
+            </a>
+
+            <a href="tel:+201200000000" data-clinic-tel class="btn-ghost">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span data-i18n="ctaCall">اتصال بالعيادة</span>
+            </a>
+          </div>
+
+          <ul class="hero-checks">
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span data-i18n="heroCheck1">فحص حركي فردي لكل حالة</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span data-i18n="heroCheck2">جلسات 45–60 دقيقة</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span data-i18n="heroCheck3">متابعة قياس التحسن أسبوعياً</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Interactive Clinical Dossier & Anatomical Protocol Panel -->
+        <aside class="clinical-dossier reveal" aria-label="ملف التخصص وبروتوكولات التأهيل" data-i18n-aria="dossierAria">
+          <div class="dossier-row dossier-specialist">
+            <div class="specialist-meta">
+              <img class="specialist-avatar" data-clinic-avatar src="./assets/doctor-avatar.svg" alt="د. جورج محسن">
+              <div>
+                <div class="specialist-name" data-i18n="brandName">د. جورج محسن</div>
+                <div class="specialist-role" data-i18n="dossierRole">أخصائي العلاج الطبيعي والتأهيل الحركي</div>
+              </div>
+            </div>
+            <span class="status-pill">
+              <span class="status-dot dot-emerald" aria-hidden="true"></span>
+              <span data-i18n="dossierAvailable">متاح للحجز</span>
+            </span>
+          </div>
+
+          <div class="dossier-row dossier-anatomy">
+            <div class="dossier-eyebrow-row">
+              <span class="mono-eyebrow" data-i18n="anatomyEyebrow">TARGET REGION · PROTOCOL</span>
+              <span class="mono-code" id="anatomyProtocolCode">PT-SPN-01</span>
+            </div>
+
+            <div class="anatomy-tabs" role="tablist" aria-label="اختر منطقة التأهيل" data-i18n-aria="anatomyTabsAria">
+              <button type="button" class="anatomy-tab is-active" role="tab" aria-selected="true" data-region="spine" data-i18n="regionSpine">العمود الفقري</button>
+              <button type="button" class="anatomy-tab" role="tab" aria-selected="false" data-region="shoulder" data-i18n="regionShoulder">الكتف والرقبة</button>
+              <button type="button" class="anatomy-tab" role="tab" aria-selected="false" data-region="knee" data-i18n="regionKnee">الركبة والملاعب</button>
+              <button type="button" class="anatomy-tab" role="tab" aria-selected="false" data-region="nerve" data-i18n="regionNerve">الأعصاب وعرق النسا</button>
+            </div>
+
+            <div class="anatomy-stage">
+              <div class="anatomy-diagram" aria-hidden="true">
+                <svg viewBox="0 0 120 180" width="96" height="144" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <!-- Precision Anatomical Silhouette -->
+                  <circle cx="60" cy="22" r="11" class="anat-base"/>
+                  <path d="M60 33v14" class="anat-base"/>
+                  <path d="M32 54 Q60 46 88 54" class="anat-base"/>
+                  <path d="M32 54 L24 98" class="anat-base"/>
+                  <path d="M88 54 L96 98" class="anat-base"/>
+                  <path d="M44 52 L46 104 L74 104 L76 52" class="anat-base"/>
+                  <path d="M48 104 L42 168" class="anat-base"/>
+                  <path d="M72 104 L78 168" class="anat-base"/>
+                  <!-- Spine Line -->
+                  <path d="M60 46 L60 100" stroke-dasharray="3 3" class="anat-base"/>
+                  <!-- Focus Nodes -->
+                  <g class="anat-node is-active" data-node="spine">
+                    <circle cx="60" cy="76" r="10" class="anat-pulse"/>
+                    <circle cx="60" cy="76" r="4" class="anat-core"/>
+                  </g>
+                  <g class="anat-node" data-node="shoulder">
+                    <circle cx="34" cy="54" r="9" class="anat-pulse"/>
+                    <circle cx="34" cy="54" r="4" class="anat-core"/>
+                    <circle cx="60" cy="41" r="7" class="anat-pulse"/>
+                    <circle cx="60" cy="41" r="3" class="anat-core"/>
+                  </g>
+                  <g class="anat-node" data-node="knee">
+                    <circle cx="45" cy="136" r="10" class="anat-pulse"/>
+                    <circle cx="45" cy="136" r="4" class="anat-core"/>
+                  </g>
+                  <g class="anat-node" data-node="nerve">
+                    <path d="M60 94 Q50 112 46 142" class="anat-nerve"/>
+                    <circle cx="60" cy="94" r="8" class="anat-pulse"/>
+                    <circle cx="60" cy="94" r="3.5" class="anat-core"/>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="anatomy-readout">
+                <h2 class="anatomy-focus-title" id="anatomyTitle">الانزلاق الغضروفي وآلام أسفل الظهر</h2>
+                <p class="anatomy-focus-desc" id="anatomyDesc">تخفيف الضغط على الفقرات باستخدام العلاج اليدوي والموجات فوق الصوتية مع تمارين ثبات الجذع.</p>
+                <dl class="anatomy-specs">
+                  <div>
+                    <dt data-i18n="specModalitiesLabel">التقنيات الأساسية</dt>
+                    <dd id="anatomyModalities">Manual Therapy · TENS / US</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="specDurationLabel">مدة الجلسة</dt>
+                    <dd class="tabular-nums" id="anatomyDuration">45–60 min</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <div class="dossier-row dossier-footer">
+            <span class="mono-code">CLINIC-PT · 1:1 CARE</span>
+            <a href="tel:+201200000000" data-clinic-tel class="inline-link">
+              <span data-i18n="dossierCallLink">اتصال مباشر</span>
+              <span class="link-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Edge-to-Edge Hairline Stat Strip -->
+    <section class="stat-strip-wrap" aria-label="مؤشرات العيادة" data-i18n-aria="statStripAria">
+      <div class="container">
+        <div class="stat-strip">
+          <div class="stat-tile">
+            <span class="stat-label" data-i18n="stat1Label">SESSION FORMAT</span>
+            <strong class="stat-value tabular-nums" data-i18n="stat1Value">45–60 min</strong>
+            <span class="stat-note" data-i18n="stat1Note">تقييم وعلاج فردي لكل مريض</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label" data-i18n="stat2Label">MODALITIES</span>
+            <strong class="stat-value tabular-nums" data-i18n="stat2Value">04 Systems</strong>
+            <span class="stat-note" data-i18n="stat2Note">كهربائي · حركي · يدوي · حراري</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label" data-i18n="stat3Label">CARE PROTOCOL</span>
+            <strong class="stat-value tabular-nums" data-i18n="stat3Value">03 Phases</strong>
+            <span class="stat-note" data-i18n="stat3Note">تشخيص · تسكين · تأهيل ومنع انتكاس</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label" data-i18n="stat4Label">PATIENT RATING</span>
+            <strong class="stat-value tabular-nums stat-positive" id="statAvgRating">5.0 / 5.0</strong>
+            <span class="stat-note tabular-nums" id="statReviewCount">بناءً على 6 تقييمات</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Clinical Philosophy & Specialist Approach -->
+    <section id="about" class="section">
+      <div class="container split-section">
+        <div class="split-intro reveal">
+          <span class="mono-eyebrow" data-i18n="aboutTag">01 / المنهج العلاجي</span>
+          <h2 class="section-title" data-i18n="aboutTitle">د. جورج محسن — علاج طبيعي مبني على التقييم الدقيق</h2>
+          <p class="section-lead" data-i18n="aboutBio1">
+            نركز في العيادة على تشخيص الخلل الحركي بدقة وتخفيف آلام العمود الفقري والمفاصل والعضلات، مع برامج تأهيل ما بعد العمليات والإصابات الرياضية بأسلوب علمي ومريح للمريض.
+          </p>
+          <p class="section-lead" data-i18n="aboutBio2">
+            كل جلسة تتم وفق قياس واضح للمدى الحركي ومستوى الألم لضمان تقدم ملموس أسبوعاً بعد أسبوع.
+          </p>
+
+          <div class="specialist-strip">
+            <img class="specialist-avatar-sm" data-clinic-avatar src="./assets/doctor-avatar.svg" alt="د. جورج محسن">
+            <div>
+              <div class="specialist-name" data-i18n="brandName">د. جورج محسن</div>
+              <div class="specialist-role" data-i18n="aboutCardSub">علاج طبيعي وتأهيل حركي وإصابات</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pillar-list reveal" role="list">
+          <div class="pillar-row" role="listitem">
+            <span class="pillar-index tabular-nums">01</span>
+            <span class="pillar-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                <path d="M22 11h-6"/><path d="M19 8v6"/>
+              </svg>
+            </span>
+            <div class="pillar-body">
+              <h3 data-i18n="highlight1">خطة علاج مخصصة لكل حالة</h3>
+              <p data-i18n="highlight1Desc">تحديد سبب الألم وميكانيكا الحركة قبل بدء الجلسات بدلاً من البروتوكولات المكررة.</p>
+            </div>
+          </div>
+
+          <div class="pillar-row" role="listitem">
+            <span class="pillar-index tabular-nums">02</span>
+            <span class="pillar-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+            </span>
+            <div class="pillar-body">
+              <h3 data-i18n="highlight2">أجهزة علاج طبيعي حديثة</h3>
+              <p data-i18n="highlight2Desc">دمج تقنيات الموجات فوق الصوتية والتنبيه الكهربائي مع العلاج اليدوي لتسريع التئام الأنسجة.</p>
+            </div>
+          </div>
+
+          <div class="pillar-row" role="listitem">
+            <span class="pillar-index tabular-nums">03</span>
+            <span class="pillar-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="5" r="2"/><path d="m10 22 4-12 3 3"/><path d="m6 12 4-2 3 2"/>
+              </svg>
+            </span>
+            <div class="pillar-body">
+              <h3 data-i18n="highlight3">تأهيل حركي وإصابات الملاعب</h3>
+              <p data-i18n="highlight3Desc">استعادة القوة العضلية والتوازن الحركي بأمان بعد الكسور والرباط الصليبي والعمليات.</p>
+            </div>
+          </div>
+
+          <div class="pillar-row" role="listitem">
+            <span class="pillar-index tabular-nums">04</span>
+            <span class="pillar-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+              </svg>
+            </span>
+            <div class="pillar-body">
+              <h3 data-i18n="highlight4">متابعة مستمرة للنتائج</h3>
+              <p data-i18n="highlight4Desc">إعادة تقييم المدى الحركي وتعديل الأحمال العلاجية وبرنامج التمارين المنزلية أولاً بأول.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Therapeutic Modalities & Clinical Equipment (2x2 Architectural Bento) -->
+    <section id="services" class="section section-hairline-top">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="mono-eyebrow" data-i18n="servicesTag">02 / الأجهزة والتقنيات</span>
+          <h2 class="section-title" data-i18n="servicesTitle">الوسائل العلاجية المستخدمة في العيادة</h2>
+          <p class="section-lead" data-i18n="servicesDesc">
+            منظومة متكاملة من الأجهزة الطبية والتقنيات اليدوية والحركية لتخفيف الألم واستعادة الكفاءة الوظيفية.
+          </p>
+        </div>
+
+        <div class="modality-grid">
+          <article class="modality-tile reveal">
+            <header class="modality-head">
+              <span class="mono-code">MOD-01</span>
+              <span class="modality-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12h3l2.5-6 4 12 3-8 2.5 2H22"/>
+                </svg>
+              </span>
+            </header>
+            <div class="modality-body">
+              <h3 data-i18n="service1Title">العلاج الكهربائي والموجات فوق الصوتية</h3>
+              <p data-i18n="service1Desc">
+                أجهزة تنبيه عضلي وتسكين ألم وموجات فوق صوتية (Ultrasound / TENS) لتقليل الالتهابات وتحسين التروية الدموية في الأنسجة العميقة.
+              </p>
+            </div>
+            <footer class="modality-foot">
+              <span class="mono-tag" data-i18n="service1Spec">ULTRASOUND · TENS · EMS</span>
+            </footer>
+          </article>
+
+          <article class="modality-tile reveal">
+            <header class="modality-head">
+              <span class="mono-code">MOD-02</span>
+              <span class="modality-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 7v10"/><path d="M18 7v10"/><path d="M3 9v6"/><path d="M21 9v6"/><path d="M6 12h12"/>
+                </svg>
+              </span>
+            </header>
+            <div class="modality-body">
+              <h3 data-i18n="service2Title">معدات التمارين والتأهيل الحركي</h3>
+              <p data-i18n="service2Desc">
+                أدوات تقوية العضلات، كرات التوازن، والأشرطة المرنة لاستعادة المدى الحركي للمفاصل وتأهيل ما بعد الكسور والعمليات الجراحية.
+              </p>
+            </div>
+            <footer class="modality-foot">
+              <span class="mono-tag" data-i18n="service2Spec">ROM · BALANCE · RESISTANCE</span>
+            </footer>
+          </article>
+
+          <article class="modality-tile reveal">
+            <header class="modality-head">
+              <span class="mono-code">MOD-03</span>
+              <span class="modality-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+                </svg>
+              </span>
+            </header>
+            <div class="modality-body">
+              <h3 data-i18n="service3Title">تقنيات العلاج اليدوي (Manual Therapy)</h3>
+              <p data-i18n="service3Desc">
+                أساليب يدوية متخصصة لتحريك المفاصل وفك التيبّس العضلي وتخفيف الضغط على الفقرات والعضلات المشدودة بأمان تام.
+              </p>
+            </div>
+            <footer class="modality-foot">
+              <span class="mono-tag" data-i18n="service3Spec">MOBILIZATION · MYOFASCIAL RELEASE</span>
+            </footer>
+          </article>
+
+          <article class="modality-tile reveal">
+            <header class="modality-head">
+              <span class="mono-code">MOD-04</span>
+              <span class="modality-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>
+                </svg>
+              </span>
+            </header>
+            <div class="modality-body">
+              <h3 data-i18n="service4Title">وسائل العلاج الحراري والتبريد الطبي</h3>
+              <p data-i18n="service4Desc">
+                كمادات حرارية وباردة وأجهزة تسخين عميق للمساعدة في استرخاء الألياف العضلية وتقليل التورم والآلام الحادة والمزمنة.
+              </p>
+            </div>
+            <footer class="modality-foot">
+              <span class="mono-tag" data-i18n="service4Spec">CRYOTHERAPY · DEEP HEAT</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: 3-Phase Rehabilitation Pathway -->
+    <section id="pathway" class="section section-hairline-top">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="mono-eyebrow" data-i18n="pathwayTag">03 / مسار التأهيل</span>
+          <h2 class="section-title" data-i18n="pathwayTitle">كيف تبدأ رحلة التعافي في العيادة؟</h2>
+          <p class="section-lead" data-i18n="pathwayDesc">
+            خطة منظمة من ثلاث مراحل واضحة تنقلك من السيطرة على الألم إلى استعادة القوة والثقة في الحركة.
+          </p>
+        </div>
+
+        <div class="pathway-panel reveal">
+          <div class="pathway-step">
+            <div class="pathway-step-top">
+              <span class="mono-code">PHASE 01</span>
+              <span class="status-pill"><span class="status-dot dot-teal" aria-hidden="true"></span><span data-i18n="phase1Tag">اليوم الأول</span></span>
+            </div>
+            <h3 data-i18n="phase1Title">التقييم الحركي وتشخيص السبب</h3>
+            <p data-i18n="phase1Desc">فحص المفاصل والفقرات والعضلات واختبار المدى الحركي وتحديد الخطة الزمنية وعدد الجلسات المتوقعة.</p>
+          </div>
+
+          <div class="pathway-step">
+            <div class="pathway-step-top">
+              <span class="mono-code">PHASE 02</span>
+              <span class="status-pill"><span class="status-dot dot-teal" aria-hidden="true"></span><span data-i18n="phase2Tag">التدخل العلاجي</span></span>
+            </div>
+            <h3 data-i18n="phase2Title">تسكين الألم وفك التيبّس</h3>
+            <p data-i18n="phase2Desc">تطبيق جلسات العلاج اليدوي والأجهزة الطبية لتقليل الالتهاب واستعادة حركة المفصل بدون إجهاد.</p>
+          </div>
+
+          <div class="pathway-step">
+            <div class="pathway-step-top">
+              <span class="mono-code">PHASE 03</span>
+              <span class="status-pill"><span class="status-dot dot-emerald" aria-hidden="true"></span><span data-i18n="phase3Tag">الاستقرار الوقائي</span></span>
+            </div>
+            <h3 data-i18n="phase3Title">التقوية ومنع عودة الإصابة</h3>
+            <p data-i18n="phase3Desc">تمارين تأهيل متدرجة وبرامج منزلية واضحة لتثبيت النتائج والعودة للنشاط اليومي والرياضي بأمان.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Patient Outcomes & Reviews Ledger -->
+    <section id="reviews" class="section section-hairline-top">
+      <div class="container">
+        <div class="reviews-header-row reveal">
+          <div>
+            <span class="mono-eyebrow" data-i18n="reviewsTag">04 / نتائج وتقييمات المرضى</span>
+            <h2 class="section-title" data-i18n="reviewsTitle">تجارب المرضى بعد الجلسات</h2>
+            <p class="section-lead" data-i18n="reviewsDesc">
+              انطباعات حقيقية حول المتابعة السريرية، دقة التقييم، وتحسن الحركة خلال البرنامج العلاجي.
+            </p>
+          </div>
+
+          <div class="reviews-toolbar">
+            <span id="supervisorStatus" class="status-pill">
+              <span class="status-dot dot-muted" aria-hidden="true"></span>
+              <span id="supervisorStatusText">يمكنك تعديل وحذف تعليقاتك الخاصة من هذا الجهاز</span>
+            </span>
+            <button type="button" id="supervisorBtn" class="btn-outline btn-sm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+              </svg>
+              <span id="supervisorBtnLabel">للمشرف فقط</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="reviews-layout">
+          <div id="reviewsList" class="reviews-list" aria-live="polite"></div>
+
+          <aside class="review-composer reveal">
+            <div class="composer-head">
+              <span class="mono-eyebrow" data-i18n="composerEyebrow">PATIENT FEEDBACK</span>
+              <h3 data-i18n="formTitle">أضف تقييمك أو رأيك</h3>
+            </div>
+
+            <form id="commentForm" class="composer-form">
+              <div class="field-group">
+                <label for="patientNameInput" class="field-label">
+                  <span data-i18n="nameLabel">الاسم</span>
+                  <span class="req-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="patientNameInput"
+                  class="field-control"
+                  placeholder="اكتب اسمك (مثال: جورج محسن)"
+                  data-i18n-placeholder="namePlaceholder"
+                  required
+                >
+              </div>
+
+              <div class="field-group">
+                <span class="field-label" data-i18n="ratingPickerLabel">التقييم العام</span>
+                <div class="rating-picker">
+                  <div id="starPicker" class="star-buttons" role="radiogroup" aria-label="تقييم النجوم" data-i18n-aria="starGroupAria">
+                    <button type="button" class="star-btn selected" data-rating="1" aria-label="نجمة واحدة">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </button>
+                    <button type="button" class="star-btn selected" data-rating="2" aria-label="نجمتان">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </button>
+                    <button type="button" class="star-btn selected" data-rating="3" aria-label="3 نجوم">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </button>
+                    <button type="button" class="star-btn selected" data-rating="4" aria-label="4 نجوم">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </button>
+                    <button type="button" class="star-btn selected" data-rating="5" aria-label="5 نجوم">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </button>
+                  </div>
+                  <span id="ratingText" class="rating-summary tabular-nums">(5 من 5 نجوم)</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="patientCommentInput" class="field-label">
+                  <span data-i18n="commentLabel">التعليق</span>
+                  <span class="req-mark" aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  id="patientCommentInput"
+                  class="field-control field-textarea"
+                  placeholder="اكتب تعليقك أو تجربتك مع الجلسات..."
+                  data-i18n-placeholder="commentPlaceholder"
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" id="submitReviewBtn" class="btn-primary btn-full">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>
+                </svg>
+                <span data-i18n="submitBtn">إرسال التقييم</span>
+              </button>
+
+              <p id="syncNote" class="sync-note" role="status" aria-live="polite"></p>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clinical Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18"/><path d="M8 7h8"/><path d="M7 12h10"/><path d="M8 17h8"/>
+            </svg>
+          </span>
+          <span class="brand-name" data-i18n="brandName">د. جورج محسن</span>
+        </div>
+        <p class="footer-pitch" data-i18n="footerPitch">
+          عيادة متخصصة في العلاج الطبيعي والتأهيل الحركي وإصابات العمود الفقري والمفاصل.
+        </p>
+        <span class="status-pill">
+          <span class="status-dot dot-emerald" aria-hidden="true"></span>
+          <span data-i18n="footerStatus">الحجز متاح يومياً</span>
+        </span>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading" data-i18n="footerNavTitle">الأقسام</h3>
+        <ul class="footer-links">
+          <li><a href="#home" data-i18n="navHome">الرئيسية</a></li>
+          <li><a href="#about" data-i18n="navAbout">المنهج العلاجي</a></li>
+          <li><a href="#services" data-i18n="navServices">الأجهزة والتقنيات</a></li>
+          <li><a href="#pathway" data-i18n="navPathway">مسار التأهيل</a></li>
+          <li><a href="#reviews" data-i18n="navReviews">نتائج المرضى</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading" data-i18n="footerContactTitle">التواصل والحجز</h3>
+        <ul class="footer-links">
+          <li><a href="#" data-clinic-whatsapp target="_blank" rel="noopener noreferrer" data-i18n="ctaWhatsapp">احجز تقييمك عبر واتساب</a></li>
+          <li><a href="#" data-clinic-instapay target="_blank" rel="noopener noreferrer" data-i18n="ctaInstapay">الدفع عبر InstaPay</a></li>
+          <li><a href="tel:+201200000000" data-clinic-tel data-i18n="ctaCall">اتصال بالعيادة</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span class="footer-copy" data-i18n="footerCopy">© عيادة د. جورج محسن للعلاج الطبيعي والتأهيل</span>
+      <span class="mono-code">CLINICAL BIOKINETICS · RTL/LTR</span>
+    </div>
+  </footer>
+
+  <!-- Accessible Supervisor PIN Dialog -->
+  <dialog id="supervisorDialog" class="clinical-dialog" aria-labelledby="supervisorDialogTitle">
+    <form id="supervisorDialogForm" method="dialog" class="dialog-body">
+      <div class="dialog-head">
+        <div>
+          <span class="mono-eyebrow" data-i18n="supervisorDialogEyebrow">MODERATION</span>
+          <h3 id="supervisorDialogTitle" data-i18n="supervisorDialogTitle">تفعيل وضع المشرف</h3>
+        </div>
+        <button type="button" class="btn-icon" data-close-dialog="supervisorDialog" aria-label="إغلاق" data-i18n-aria="closeAria">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <p class="dialog-desc" data-i18n="supervisorDialogDesc">أدخل كود المشرف للتمكن من تعديل أو حذف جميع التقييمات.</p>
+      <div class="field-group">
+        <label for="supervisorPinInput" class="field-label" data-i18n="supervisorPrompt">كود المشرف</label>
+        <input type="password" id="supervisorPinInput" class="field-control" autocomplete="off" required>
+        <p id="supervisorPinError" class="field-error" hidden></p>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn-outline btn-sm" data-close-dialog="supervisorDialog" data-i18n="cancelEditBtn">إلغاء</button>
+        <button type="submit" class="btn-primary btn-sm" data-i18n="supervisorUnlockBtn">تفعيل</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Accessible Delete Confirmation Dialog -->
+  <dialog id="deleteDialog" class="clinical-dialog" aria-labelledby="deleteDialogTitle">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <div>
+          <span class="mono-eyebrow" data-i18n="deleteDialogEyebrow">CONFIRMATION</span>
+          <h3 id="deleteDialogTitle" data-i18n="deleteDialogTitle">حذف التقييم</h3>
+        </div>
+        <button type="button" class="btn-icon" data-close-dialog="deleteDialog" aria-label="إغلاق" data-i18n-aria="closeAria">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <p class="dialog-desc" data-i18n="deleteConfirm">هل أنت متأكد من حذف هذا التعليق؟ لا يمكن التراجع عن هذا الإجراء.</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-outline btn-sm" data-close-dialog="deleteDialog" data-i18n="cancelEditBtn">إلغاء</button>
+        <button type="button" id="confirmDeleteBtn" class="btn-destructive btn-sm" data-i18n="deleteOption">حذف التعليق</button>
+      </div>
+    </div>
+  </dialog>
 
   <script src="./script.js"></script>
 </body>
