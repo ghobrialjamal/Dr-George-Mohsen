@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="avatarTitle">
+  <title id="avatarTitle">Dr. George Mohsen Physiotherapy Specialist</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe" />
+      <stop offset="100%" stop-color="#bae6fd" />
+    </linearGradient>
+    <linearGradient id="suitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#023e8a" />
+      <stop offset="100%" stop-color="#012a63" />
+    </linearGradient>
+    <linearGradient id="coatGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <clipPath id="circleClip">
+      <circle cx="200" cy="200" r="196" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#circleClip)">
+    <!-- Background -->
+    <rect width="400" height="400" fill="url(#bgGrad)" />
+    <circle cx="315" cy="85" r="78" fill="#ffffff" opacity="0.35" />
+    <circle cx="75" cy="315" r="95" fill="#0077b6" opacity="0.08" />
+
+    <!-- Subtle Medical Cross Watermark -->
+    <g fill="#0077b6" opacity="0.10">
+      <rect x="304" y="60" width="14" height="44" rx="4" />
+      <rect x="289" y="75" width="44" height="14" rx="4" />
+    </g>
+
+    <!-- Neck -->
+    <path d="M174 222 L226 222 L230 272 L170 272 Z" fill="#e8b896" />
+    <path d="M175 232 Q200 246 225 232 L225 222 L175 222 Z" fill="#d4a07a" />
+
+    <!-- Shirt & Tie -->
+    <path d="M155 266 L200 398 L245 266 Z" fill="#ffffff" />
+    <path d="M172 262 L200 296 L184 306 L160 276 Z" fill="#e2e8f0" />
+    <path d="M228 262 L200 296 L216 306 L240 276 Z" fill="#e2e8f0" />
+    <path d="M193 292 L207 292 L212 365 L200 385 L188 365 Z" fill="#0077b6" />
+    <path d="M190 280 L210 280 L206 296 L194 296 Z" fill="#023e8a" />
+
+    <!-- White Medical Coat Shoulders & Lapels -->
+    <path d="M62 400 C66 322 108 272 168 262 L200 396 L232 262 C292 272 334 322 338 400 Z" fill="url(#coatGrad)" />
+    <!-- Navy Suit / Inner Coat Lapels -->
+    <path d="M158 264 L132 308 L156 322 L144 340 L198 400 L180 315 Z" fill="url(#suitGrad)" />
+    <path d="M242 264 L268 308 L244 322 L256 340 L202 400 L220 315 Z" fill="url(#suitGrad)" />
+
+    <!-- Coat Pocket & Badge Detail -->
+    <rect x="242" y="344" width="44" height="6" rx="3" fill="#cbd5e1" />
+    <rect x="252" y="328" width="6" height="18" rx="2" fill="#0077b6" />
+
+    <!-- Stethoscope -->
+    <path d="M152 268 C134 304 132 350 154 378" fill="none" stroke="#0f172a" stroke-width="8" stroke-linecap="round" />
+    <path d="M248 268 C266 304 268 346 248 370" fill="none" stroke="#0f172a" stroke-width="8" stroke-linecap="round" />
+    <circle cx="155" cy="380" r="14" fill="#0077b6" stroke="#ffffff" stroke-width="3" />
+    <circle cx="155" cy="380" r="5" fill="#e0f2fe" />
+    <circle cx="246" cy="372" r="9" fill="#334155" />
+
+    <!-- Head & Ears -->
+    <ellipse cx="146" cy="176" rx="10" ry="18" fill="#e8b896" />
+    <ellipse cx="254" cy="176" rx="10" ry="18" fill="#e8b896" />
+    <path d="M148 158 C148 112 252 112 252 158 L250 192 C248 225 224 242 200 242 C176 242 152 225 150 192 Z" fill="#f3c6a5" />
+
+    <!-- Hair -->
+    <path d="M144 166 C138 118 164 88 202 88 C240 88 262 118 256 166 C250 140 236 128 206 126 C174 124 154 138 144 166 Z" fill="#1e293b" />
+    <path d="M168 106 C190 92 224 94 242 114 C224 108 194 108 168 106 Z" fill="#334155" />
+
+    <!-- Facial Features (Friendly Specialist) -->
+    <path d="M166 158 Q177 152 188 158" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round" />
+    <path d="M212 158 Q223 152 234 158" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round" />
+    <circle cx="177" cy="172" r="5.5" fill="#1e293b" />
+    <circle cx="223" cy="172" r="5.5" fill="#1e293b" />
+    <circle cx="179" cy="170" r="1.8" fill="#ffffff" />
+    <circle cx="225" cy="170" r="1.8" fill="#ffffff" />
+
+    <!-- Subtle Glasses -->
+    <rect x="160" y="160" width="34" height="24" rx="7" fill="none" stroke="#023e8a" stroke-width="2.5" opacity="0.85" />
+    <rect x="206" y="160" width="34" height="24" rx="7" fill="none" stroke="#023e8a" stroke-width="2.5" opacity="0.85" />
+    <line x1="194" y1="171" x2="206" y2="171" stroke="#023e8a" stroke-width="2.5" opacity="0.85" />
+
+    <!-- Nose & Warm Smile -->
+    <path d="M200 174 L196 193 L204 195" fill="none" stroke="#d4a07a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M182 208 Q200 222 218 208" fill="none" stroke="#9a5b3c" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+</svg>

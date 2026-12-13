@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عيادة د. جورج محسن - علاج طبيعي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo">
+        <img class="logo-icon" data-clinic-avatar src="./assets/doctor-avatar.svg" alt="د. جورج محسن">
+        <div class="logo-text">
+          <span class="dr-name" data-i18n="brandName">د. جورج محسن</span>
+          <span class="dr-specialty" data-i18n="brandSpecialty">علاج طبيعي</span>
+        </div>
+      </a>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="القائمة">
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي" data-i18n-aria="navAria">
+        <a href="#home" class="active" data-i18n="navHome">الرئيسية</a>
+        <a href="#about" data-i18n="navAbout">عن الطبيب</a>
+        <a href="#services" data-i18n="navServices">الخدمات والأجهزة</a>
+        <a href="#reviews" data-i18n="navReviews">آراء المرضى</a>
+        <a href="tel:+201200000000" data-clinic-tel data-i18n="navContact">تواصل معنا</a>
+        <a href="#" data-clinic-whatsapp target="_blank" rel="noopener noreferrer" class="btn-book mobile-btn">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span data-i18n="navWhatsappMobile">تواصل على الوتساب</span>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="langToggleBtn" class="btn-lang" aria-label="Switch language">
+          <i class="fa-solid fa-globe"></i>
+          <span id="langToggleLabel">English</span>
+        </button>
+
+        <a href="#" data-clinic-whatsapp target="_blank" rel="noopener noreferrer" class="btn-book desktop-btn">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span data-i18n="ctaWhatsapp">تواصل عبر الوتساب</span>
+        </a>
+
+        <label for="menu-toggle" class="hamburger" aria-label="فتح القائمة" data-i18n-aria="menuAria">
+          <i class="fa-solid fa-bars"></i>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <section id="home" class="hero-section">
+    <div class="hero-content">
+      <span class="hero-badge" data-i18n="heroBadge">رعاية متخصصة وتأهيل حركي</span>
+      <h1 class="hero-title" data-i18n="heroTitle">د. جورج محسن للعلاج الطبيعي والتأهيل</h1>
+      <p class="hero-subtitle" data-i18n="heroSubtitle">
+        نساعدك على استعادة حركتك وتخفيف الألم بأحدث وسائل العلاج الطبيعي والبرنامج التأهيلي المناسب لحالتك بكل أمان واهتمام.
+      </p>
+      <div class="hero-buttons">
+        <a href="#" data-clinic-whatsapp target="_blank" rel="noopener noreferrer" class="btn-book">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span data-i18n="ctaWhatsapp">تواصل عبر الوتساب</span>
+        </a>
+
+        <a href="#" data-clinic-instapay target="_blank" rel="noopener noreferrer" class="btn-book btn-instapay">
+          <i class="fa-solid fa-building-columns"></i>
+          <span data-i18n="ctaInstapay">ادفع عبر InstaPay</span>
+        </a>
+
+        <a href="tel:+201200000000" data-clinic-tel class="btn-hero-call">
+          <i class="fa-solid fa-phone"></i>
+          <span data-i18n="ctaCall">اتصل الآن</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about-section section-padding">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="aboutTag">عن الطبيب</span>
+        <h2 class="section-title" data-i18n="aboutTitle">د. جورج محسن - أخصائي العلاج الطبيعي</h2>
+        <p class="section-desc" data-i18n="aboutDesc">
+          متابعة دقيقة لكل حالة ووضع خطة علاجية متكاملة تجمع بين الأجهزة الطبية الحديثة والتمارين التأهيلية.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card-img">
+          <img data-clinic-avatar src="./assets/doctor-avatar.svg" alt="د. جورج محسن">
+          <h3 class="about-card-title" data-i18n="brandName">د. جورج محسن</h3>
+          <p class="about-card-sub" data-i18n="aboutCardSub">علاج طبيعي وتأهيل حركي وإصابات</p>
+        </div>
+
+        <div>
+          <p class="about-bio about-bio--spaced" data-i18n="aboutBio1">
+            نركز في العيادة على تشخيص المشكلة الحركية بدقة وتخفيف آلام العمود الفقري والمفاصل والعضلات، مع برامج تأهيل ما بعد العمليات والإصابات الرياضية بأسلوب علمي ومريح للمريض.
+          </p>
+          <p class="about-bio" data-i18n="aboutBio2">
+            كل جلسة بتتم وفق تقييم واضح لحالة المريض ومتابعة مستمرة لتحسن الحركة والمرونة وتقليل الألم تدريجياً.
+          </p>
+
+          <div class="about-highlights">
+            <div class="highlight-box">
+              <i class="fa-solid fa-user-doctor"></i>
+              <span data-i18n="highlight1">خطة علاج مخصصة لكل حالة</span>
+            </div>
+            <div class="highlight-box">
+              <i class="fa-solid fa-bolt"></i>
+              <span data-i18n="highlight2">أجهزة علاج طبيعي حديثة</span>
+            </div>
+            <div class="highlight-box">
+              <i class="fa-solid fa-person-running"></i>
+              <span data-i18n="highlight3">تأهيل حركي وإصابات</span>
+            </div>
+            <div class="highlight-box">
+              <i class="fa-solid fa-heart-pulse"></i>
+              <span data-i18n="highlight4">متابعة مستمرة للنتائج</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="services-section section-padding">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="servicesTag">الأجهزة والمعدات الطبية</span>
+        <h2 class="section-title" data-i18n="servicesTitle">الخدمات والأجهزة المستخدمة في العيادة</h2>
+        <p class="section-desc" data-i18n="servicesDesc">
+          مجموعة متكاملة من الأجهزة والمعدات العلاجية والتأهيلية لدعم سرعة التعافي وتخفيف الألم.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="info-card">
+          <div class="card-icon">
+            <i class="fa-solid fa-wave-square"></i>
+          </div>
+          <h3 data-i18n="service1Title">أجهزة العلاج الكهربائي والموجات فوق الصوتية</h3>
+          <p data-i18n="service1Desc">
+            أجهزة تنبيه عضلي وتسكين ألم وموجات فوق صوتية (Ultrasound / TENS) لتقليل الالتهابات وتحسين الدورة الدموية في الأنسجة.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <div class="card-icon">
+            <i class="fa-solid fa-dumbbell"></i>
+          </div>
+          <h3 data-i18n="service2Title">معدات التمارين والتأهيل الحركي</h3>
+          <p data-i18n="service2Desc">
+            أدوات تقوية العضلات، كرات التوازن، والأشرطة المرنة لاستعادة المدى الحركي للمفاصل وتأهيل ما بعد الكسور والعمليات.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <div class="card-icon">
+            <i class="fa-solid fa-hands"></i>
+          </div>
+          <h3 data-i18n="service3Title">تقنيات العلاج اليدوي (Manual Therapy)</h3>
+          <p data-i18n="service3Desc">
+            أساليب يدوية متخصصة لتحسين حركة المفاصل وفك التيبّس العضلي وتخفيف الضغط على الفقرات والعضلات المشدودة.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <div class="card-icon">
+            <i class="fa-solid fa-temperature-high"></i>
+          </div>
+          <h3 data-i18n="service4Title">وسائل العلاج الحراري والبارد</h3>
+          <p data-i18n="service4Desc">
+            كمادات حرارية وباردة وأجهزة تسخين عميق للمساعدة في استرخاء العضلات وتقليل التورم والآلام الحادة والمزمنة.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="reviews-section section-padding">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="reviewsTag">آراء المرضى</span>
+        <h2 class="section-title" data-i18n="reviewsTitle">ماذا يقول المرضى عن تجربتهم؟</h2>
+        <p class="section-desc" data-i18n="reviewsDesc">
+          آراء وتعليقات المرضى حول المتابعة والاهتمام وتحسن الحالة خلال الجلسات.
+        </p>
+      </div>
+
+      <div class="reviews-toolbar">
+        <span id="supervisorStatus" class="supervisor-status">يمكنك تعديل وحذف تعليقاتك الخاصة من هذا الجهاز</span>
+        <button type="button" id="supervisorBtn" class="btn-supervisor">
+          <i class="fa-solid fa-user-shield"></i>
+          <span id="supervisorBtnLabel">للمشرف فقط</span>
+        </button>
+      </div>
+
+      <div id="reviewsList" class="reviews-grid"></div>
+
+      <div class="comment-box">
+        <h3 data-i18n="formTitle">أضف تعليقك أو رأيك</h3>
+        <form id="commentForm">
+          <div class="form-group">
+            <input
+              type="text"
+              id="patientNameInput"
+              class="form-control"
+              placeholder="اكتب اسمك (مثال: جورج محسن)"
+              data-i18n-placeholder="namePlaceholder"
+              required
+            >
+          </div>
+
+          <div class="rating-picker">
+            <span class="rating-label" data-i18n="ratingPickerLabel">اختر التقييم:</span>
+            <div id="starPicker" class="star-buttons" role="radiogroup" aria-label="تقييم النجوم" data-i18n-aria="starGroupAria">
+              <button type="button" class="star-btn selected" data-rating="1" aria-label="نجمة واحدة"><i class="fa-solid fa-star"></i></button>
+              <button type="button" class="star-btn selected" data-rating="2" aria-label="نجمتان"><i class="fa-solid fa-star"></i></button>
+              <button type="button" class="star-btn selected" data-rating="3" aria-label="3 نجوم"><i class="fa-solid fa-star"></i></button>
+              <button type="button" class="star-btn selected" data-rating="4" aria-label="4 نجوم"><i class="fa-solid fa-star"></i></button>
+              <button type="button" class="star-btn selected" data-rating="5" aria-label="5 نجوم"><i class="fa-solid fa-star"></i></button>
+            </div>
+            <span id="ratingText" class="rating-label">(5 من 5 نجوم)</span>
+          </div>
+
+          <div class="form-group">
+            <textarea
+              id="patientCommentInput"
+              class="form-control"
+              placeholder="اكتب تعليقك أو تجربتك مع العيادة..."
+              data-i18n-placeholder="commentPlaceholder"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" id="submitReviewBtn" class="btn-book">
+            <i class="fa-regular fa-paper-plane"></i>
+            <span data-i18n="submitBtn">إرسال التعليق</span>
+          </button>
+
+          <p id="syncNote" class="sync-note" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script src="./script.js"></script>
+</body>
+</html>
