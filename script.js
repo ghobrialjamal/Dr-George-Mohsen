@@ -4,11 +4,13 @@
  * and optional Firebase Realtime Database synchronization.
  */
 const CLINIC_CONFIG = {
-  phone: "+201200000000",
-  whatsappNumber: "201200000000",
-  instapayUrl: "https://ipn.eg/",
-  avatarUrl: "./assets/doctor-avatar.svg",
-  supervisorCode: "1234",
+  phone: "+201112946114",
+  whatsappNumber: "201112946114",
+  instapayAddress: "georgefayeez@instapay",
+  instapayPhone: "01112946114",
+  instapayUrl: "",
+  avatarUrl: "./assets/doctor-photo.jpg",
+  supervisorCode: "5896",
   // Leave empty ("") to use built-in browser localStorage + seeded reviews.
   // Set to your Firebase Realtime Database URL (e.g. "https://your-db-default-rtdb.firebaseio.com")
   // to enable live cloud sync across all visitors.
@@ -236,7 +238,16 @@ const TRANSLATIONS = {
     footerStatus: "الحجز متاح يومياً",
     footerNavTitle: "الأقسام",
     footerContactTitle: "التواصل والحجز",
-    footerCopy: "© عيادة د. جورج محسن للعلاج الطبيعي والتأهيل"
+    footerCopy: "© عيادة د. جورج محسن للعلاج الطبيعي والتأهيل",
+    instapayDialogTitle: "الدفع عبر InstaPay",
+    instapayDialogDesc: "انسخ عنوان الدفع اللحظي أو رقم الهاتف المسجل وأرسِل عبر تطبيق InstaPay.",
+    instapayIpaLabel: "عنوان الدفع اللحظي (IPA)",
+    instapayPhoneLabel: "رقم الهاتف المسجل",
+    copyBtn: "نسخ",
+    copiedBtn: "تم النسخ",
+    instapayCopiedIpa: "تم نسخ عنوان InstaPay بنجاح.",
+    instapayCopiedPhone: "تم نسخ رقم الهاتف بنجاح.",
+    doneBtn: "تم"
   },
   en: {
     pageTitle: "Dr. George Mohsen Clinic — Physiotherapy & Rehabilitation",
@@ -385,7 +396,16 @@ const TRANSLATIONS = {
     footerStatus: "Booking open daily",
     footerNavTitle: "Sections",
     footerContactTitle: "Contact & Booking",
-    footerCopy: "© Dr. George Mohsen Physiotherapy & Rehabilitation Clinic"
+    footerCopy: "© Dr. George Mohsen Physiotherapy & Rehabilitation Clinic",
+    instapayDialogTitle: "Pay via InstaPay",
+    instapayDialogDesc: "Copy the Instant Payment Address or registered phone number and send via the InstaPay app.",
+    instapayIpaLabel: "InstaPay Address (IPA)",
+    instapayPhoneLabel: "Registered Phone Number",
+    copyBtn: "Copy",
+    copiedBtn: "Copied",
+    instapayCopiedIpa: "InstaPay address copied to clipboard.",
+    instapayCopiedPhone: "Phone number copied to clipboard.",
+    doneBtn: "Done"
   }
 };
 
@@ -686,8 +706,13 @@ function applyClinicConfig(lang) {
   const phoneClean = (CLINIC_CONFIG.phone || "").trim();
   const waNumber = (CLINIC_CONFIG.whatsappNumber || "").replace(/[^\d]/g, "");
   const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(t.whatsappGreeting)}`;
-  const instapayUrl = (CLINIC_CONFIG.instapayUrl || "https://ipn.eg/").trim();
+  const instapayUrl = (CLINIC_CONFIG.instapayUrl || "").trim();
   const avatarSrc = (CLINIC_CONFIG.avatarUrl || DEFAULT_AVATAR).trim() || DEFAULT_AVATAR;
+
+  const ipaEl = document.getElementById("instapayIpaValue");
+  const phoneEl = document.getElementById("instapayPhoneValue");
+  if (ipaEl) ipaEl.textContent = CLINIC_CONFIG.instapayAddress || "";
+  if (phoneEl) phoneEl.textContent = CLINIC_CONFIG.instapayPhone || "";
 
   document.querySelectorAll("[data-clinic-tel]").forEach((el) => {
     el.setAttribute("href", `tel:${phoneClean}`);
@@ -698,7 +723,15 @@ function applyClinicConfig(lang) {
   });
 
   document.querySelectorAll("[data-clinic-instapay]").forEach((el) => {
-    el.setAttribute("href", instapayUrl);
+    if (instapayUrl) {
+      el.setAttribute("href", instapayUrl);
+      el.setAttribute("target", "_blank");
+      el.setAttribute("rel", "noopener noreferrer");
+    } else {
+      el.setAttribute("href", "#instapay");
+      el.removeAttribute("target");
+      el.removeAttribute("rel");
+    }
   });
 
   document.querySelectorAll("[data-clinic-avatar]").forEach((img) => {
@@ -1288,6 +1321,75 @@ function bindEvents() {
       if (id) closeDialog(id);
     });
   });
+
+  const copyTextValue = async (text) => {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Fallback to hidden textarea below
+      }
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  };
+
+  const instapayCopyNote = document.getElementById("instapayCopyNote");
+  const mobileDrawer = document.getElementById("mobileDrawer");
+  const mobileBtn = document.getElementById("mobileMenuBtn");
+
+  document.querySelectorAll("[data-clinic-instapay]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if ((CLINIC_CONFIG.instapayUrl || "").trim()) return;
+      event.preventDefault();
+      if (mobileDrawer && !mobileDrawer.hidden) {
+        mobileDrawer.hidden = true;
+        mobileBtn?.setAttribute("aria-expanded", "false");
+      }
+      if (instapayCopyNote) {
+        instapayCopyNote.textContent = "";
+        instapayCopyNote.classList.remove("visible");
+      }
+      openDialog("instapayDialog");
+    });
+  });
+
+  const bindCopyAction = (btnId, getValue, noteKey) => {
+    const btn = document.getElementById(btnId);
+    if (!btn) return;
+    btn.addEventListener("click", async () => {
+      const value = getValue();
+      if (!value) return;
+      await copyTextValue(value);
+      const t = TRANSLATIONS[state.lang];
+      btn.textContent = t.copiedBtn;
+      if (instapayCopyNote) {
+        instapayCopyNote.textContent = t[noteKey];
+        instapayCopyNote.classList.add("visible");
+      }
+      window.clearTimeout(btn._resetTimer);
+      btn._resetTimer = window.setTimeout(() => {
+        btn.textContent = TRANSLATIONS[state.lang].copyBtn;
+      }, 1800);
+    });
+  };
+
+  bindCopyAction("copyIpaBtn", () => CLINIC_CONFIG.instapayAddress, "instapayCopiedIpa");
+  bindCopyAction("copyInstapayPhoneBtn", () => CLINIC_CONFIG.instapayPhone, "instapayCopiedPhone");
 
   const commentForm = document.getElementById("commentForm");
   if (commentForm) {

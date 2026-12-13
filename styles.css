@@ -582,19 +582,21 @@ html[lang="ar"] h3 {
 }
 
 .specialist-avatar {
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
   border-radius: var(--radius-pill);
   object-fit: cover;
+  object-position: center top;
   border: 1px solid var(--border-strong);
   background-color: var(--surface-muted);
 }
 
 .specialist-avatar-sm {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   border-radius: var(--radius-pill);
   object-fit: cover;
+  object-position: center top;
   border: 1px solid var(--border-strong);
   background-color: var(--surface-muted);
 }
@@ -1438,6 +1440,36 @@ html[dir="rtl"] .inline-link:hover .link-arrow {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
+}
+
+.copy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 42px;
+  padding-inline: 12px 6px;
+  background-color: var(--canvas);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.copy-value {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.btn-xs {
+  height: 30px;
+  padding-inline: 10px;
+  font-size: 12px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
 }
 
 /* Subtle Entrance Motion */

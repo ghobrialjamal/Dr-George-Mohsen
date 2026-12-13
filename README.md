@@ -23,17 +23,19 @@ Edit `CLINIC_CONFIG` at the top of `script.js`:
 
 ```js
 const CLINIC_CONFIG = {
-  phone: "+201200000000",
-  whatsappNumber: "201200000000",
-  instapayUrl: "https://ipn.eg/",
-  avatarUrl: "./assets/doctor-avatar.svg",
-  supervisorCode: "1234",
+  phone: "+201112946114",
+  whatsappNumber: "201112946114",
+  instapayAddress: "georgefayeez@instapay",
+  instapayPhone: "01112946114",
+  instapayUrl: "",
+  avatarUrl: "./assets/doctor-photo.jpg",
+  supervisorCode: "****",
   firebaseDatabaseUrl: ""
 };
 ```
 
 - **`phone` & `whatsappNumber`**: Clinic phone number for `tel:` and `wa.me/` links.
-- **`instapayUrl`**: Direct InstaPay payment URL.
+- **`instapayAddress` & `instapayPhone`**: Displayed with 1-click copy buttons inside the InstaPay payment dialog (`#instapayDialog`); optionally set `instapayUrl` to a direct `https://ipn.eg/S/...` link to open externally instead.
 - **`avatarUrl`**: Path or URL to the specialist's portrait (automatically falls back to `./assets/doctor-avatar.svg`).
 - **`supervisorCode`**: PIN used in the accessible Supervisor Unlock dialog (`#supervisorDialog`).
 - **`firebaseDatabaseUrl`**: Leave `""` for browser `localStorage`, or provide your Firebase Realtime Database URL (e.g. `https://your-project-default-rtdb.firebaseio.com`) for live REST sync across visitors.
